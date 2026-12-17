@@ -38,17 +38,32 @@ a{color:#006753;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{
 #fOrbit .tip,#fOrbit .vline{display:none}
 #fOrbit .strong{font-weight:650;fill:#173c54}
 #fOrbit .violet{font-weight:600;fill:#7354a4}
+</style><style>
+.viewButtons{display:inline-flex;border:1px solid #86a7a5;border-radius:7px;overflow:hidden;vertical-align:middle;flex-shrink:0}
+.viewButtons .viewBtn,.viewButtons #rxMain,.viewButtons #rxAll,.viewButtons #rxOverview{font:600 13px/1.35 system-ui;color:#205058;padding:7px 11px;background:white;border:0;border-left:1px solid #b5cecc;box-shadow:none;border-radius:0;white-space:nowrap;cursor:pointer}
+.viewButtons .viewBtn:first-child{border-left:0}
+.viewButtons .viewBtn[aria-pressed=true],.viewButtons #rxMain[aria-pressed=true],.viewButtons #rxAll[aria-pressed=true],.viewButtons #rxOverview[aria-pressed=true]{background:#075e56;color:white}
+.viewButtons .viewBtn:focus-visible{outline:2px solid #dc9335;outline-offset:-3px}
+.viewButtons .viewBtn:hover:not([aria-pressed=true]){background:#e8f4f0}
+.viewButtons .rxBtn[aria-pressed=true]::before{content:none}
+#densityGuide:not([hidden]){display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:13px;color:#42596b;margin:4px 0 11px}
+#densityGuide i{height:12px;width:154px;border-radius:3px;background:linear-gradient(to right,#daf6e1,#005639);box-shadow:inset 0 0 0 1px #07362223}
+#densityGuide b{color:#13463a}
+.rateExplain{margin-left:7px}.rateUL{color:#1367ad}.rateDL{color:#b2530f}.rateSum{color:#007660}
+.rateUL,.rateDL,.rateSum{font-weight:650}.rateUL:before,.rateDL:before,.rateSum:before{display:inline-block;width:25px;content:"";vertical-align:middle;border-top:3px solid;margin-right:6px}
+.rateDL:before{border-top-style:dashed}
+#overview .tip{line-height:1.28;font-size:12px}.rxBar.rateView{gap:7px 18px}
 </style></head>
 <body><main id="top">
 <header class="new-head">
 <div class="mast"><span>Quaresma &nbsp; / &nbsp; NTN-TDL-C &nbsp; / &nbsp; STARLINK-4254</span><span>Luxembourg &nbsp; · &nbsp; 12–17 December 2026</span></div>
 <h1>Two-way service across the satellite pass</h1>
-<p class="lead">Case 114 delivered <b>48.3084 MB</b> across both directions, <b>25.0% more</b> than Case 111 and 8.3% below Case 98. Two-way coverage reached 49.95% of the pass. The estimated 260 s at the target rate fell short of 300 s. Select <b>Cumulative bytes</b> to see when data arrived.</p>
+<p class="lead">Case 114 delivered <b>48.3084 MB</b> across both directions, <b>25.0% more</b> than Case 111 and 8.3% below Case 98. Two-way coverage reached 49.95% of the pass. The estimated 260 s at the target rate fell short of 300 s. Select <b>Bytes/s</b> for the delivered rate or <b>Cumulative bytes</b> for total delivery.</p>
 <nav class="quick" aria-label="Report sections"><a href="#case-114">Latest pass ↓</a><a href="#wire113">Cable check ↓</a><a href="#qualification">Rate decisions ↓</a><a href="#all-runs">All 60 plots ↓</a></nav>
 <p class="subtitle bottomnote">gNB1 · N310 / Intel i9 &nbsp; &nbsp; nrUE · B205mini / Raspberry Pi CM5 &nbsp; &nbsp; n28 · 5 MHz &nbsp; &nbsp; 60 plotted runs · 20 complete passes</p></header>
 <section class="container focus" id="now113" aria-label="Compare selected passes">
 <div class="focus-top"><div><div class="kicker">Measured service &nbsp; / &nbsp; 600 kbit/s each way</div><h2 id="passTitle">Case 114</h2></div>
-<div class="f-options"><label>Pass <select id="focusId"><option value="114">114 · Case 111 software after inspection</option><option value="113">113 · After inspection</option><option value="111">111 · Before inspection</option><option value="110">110 · Before inspection</option></select></label>
+<div class="f-options"><label>Pass <select id="focusId"><option value="114">114 · Case 111 software after inspection</option><option value="113">113 · After inspection</option><option value="111">111 · Before inspection</option><option value="110">110 · Before inspection</option><option value="98">98 · Earlier 600 kbit/s pass</option></select></label>
 <button type="button" class="rxBtn" id="rxMain" aria-pressed="false">Cumulative bytes</button><div class="scope-choice"><button id="whole113" aria-pressed="true">Full pass</button><button id="fall113" aria-pressed="false">450–565 s</button></div></div></div>
 <div id="fNumbers"></div>
 <div class="f-Legend"><span><i></i>Both receivers got data</span><span><i class="fGap"></i>Two-way delivery unconfirmed</span><span><i class="fEnd"></i>Outside recording</span><span><i class="fPeak"></i>Peak elevation</span></div>
@@ -56,7 +71,8 @@ a{color:#006753;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{
 <div id="fRead" aria-live="polite"></div>
 <p class="fine" id="focusNotes"></p><details id="rxInfo"><summary>How received bytes are counted</summary>
 <p>UL counts UDP bytes reported by the core-side iperf receiver. DL counts bytes reported by the UE. The sum adds the two directions. Grants, retries, IP setup and sender reports contribute no bytes. The measurements include late arrivals. Receiver logs alone cannot distinguish duplicate application datagrams.</p>
-<p>Each step adds one reported interval, usually one second, at its end. The time axis uses the midpoint of each receiver’s estimated start range. The CSV gives both timing bounds. Flat lines mean the receiver reported no additional bytes. Blank regions have no timed record. The sum is drawn only where both streams have reports.</p>
+<p>Bytes/s divides the received UDP bytes in each interval by its reported duration, including fractional seconds. UL and DL use their own clocks. The combined trace adds the two interval rates only while both are available. The horizontal guides mark the offered rates in one and both directions. Late arrivals can exceed either guide. No smoothing is applied.</p>
+<p>In the cumulative view, each step adds one reported interval, usually one second, at its end. The time axis uses the midpoint of each receiver’s estimated start range. The CSV gives both timing bounds. Flat lines mean the receiver reported no additional bytes. Blank regions have no timed record. The sum is drawn only where both streams have reports.</p>
 <p>Totals use every reported interval for the selected run, including any final bin straddling a short run’s boundary. Zooming preserves the accumulated amount. MB means 1,000,000 bytes. Counts use the receiver’s rounded transfer field and the configured 1,200-byte UDP datagram size. Unmeasured attempts are omitted, so incomplete records can understate actual delivery.</p>
 <button type="button" id="rxDownload">Download receiver intervals (CSV)</button></details>
 </section>
@@ -79,6 +95,7 @@ a{color:#006753;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{
 <section class="container" aria-label="Comparison of full passes">
 <div class="row"><div><div class="kicker">Full passes</div><h2>Same orbit, different service windows</h2></div><div class="rxTools"><select hidden id="rxSummaryPick" aria-label="Highlight full pass"></select><button type="button" class="rxBtn" aria-pressed="false" id="rxOverview">Cumulative bytes</button></div></div>
 <div class="rxBar" id="rxOverviewKey" hidden></div><div class="legend summarylegend" id="overview-key"></div>
+<div id="densityGuide"><b>Two-way delivery</b><span>Low</span><i></i><span>Full offered rate</span><span class="rateExplain">Green intensity shows combined UL + DL bytes/s as a share of the total offered in that case. Dark green includes rates above target. Both directions must deliver data.</span></div>
 <div class="trace" id="overview" tabindex="0" role="group" aria-label="Elevation and two-way receiver evidence for all full passes. Use arrow keys to inspect."></div>
 <div class="tablewrap"><table id="compare"><thead><tr><th>Full pass</th><th>Offered each way</th><th>UL / DL (MB)</th><th>Total (MB)</th><th>First IP · elevation</th><th>Two-way traffic¹</th><th>UL / DL, 295–450 s</th><th>UL / DL, 480–600 s</th><th>Scheduling stopped</th></tr></thead><tbody></tbody></table></div>
 <p class="fine bottomnote">¹ Total overlap of receiver intervals containing data in both directions. The intervals are about one second long. An interval can count even if few packets arrived or the packets were late. Rates are in kbit/s. A dash means insufficient evidence.</p>
@@ -180,21 +197,137 @@ const prettyMB=n=>n==null?'—':(n/1e6).toFixed(4)+' MB';
 const totalRX=c=>c.UL&&c.DL?c.UL.bytes+c.DL.bytes:null;
 const exactRX=v=>v==null?'—':v.toLocaleString('en-GB')+' B';
 const metRX=c=>['UL','DL','sum'].map(k=>'<span style="color:'+paletteRX[k]+'">'+(k==='sum'?'Combined':k)+' <b>'+prettyMB(k==='sum'?totalRX(c):c[k]?.bytes)+'</b></span>').join('');
-const chartMode=new Set();
-function rxButton(name){return '<button type="button" class="rxBtn" data-rx="'+name+'" aria-pressed="false">Cumulative bytes</button>'}
+const viewNames=['Link status','Bytes/s','Cumulative bytes'];
+const modeByCase=new Map();
+const fmtRate=n=>n==null?'—':Math.round(n).toLocaleString('en-GB')+' B/s';
+const offeredBytes=c=>125*(c.offered??200);
+const legendRate=c=>'<span class="rateUL">UL · solid</span><span class="rateDL">DL · dashed</span><span class="rateSum">Combined</span><span class="rxFine">Offered each way '+fmtRate(offeredBytes(c))+' · Combined '+fmtRate(2*offeredBytes(c))+'</span>';
+function buttonsRX(id,name,kind){
+ const ids=kind==='case'?['status-'+name,'rate-'+name,'rx-'+name]:['status'+name,'rate'+name,'rx'+name];
+ return '<span class="viewButtons" role="group" aria-label="View for '+id+'">'+viewNames.map((text,i)=>'<button type="button" class="'+(i===2?'rxBtn ':'')+'viewBtn" id="'+ids[i]+'" data-mode="'+i+'" aria-pressed="'+(i===0)+'">'+text+'</button>').join('')+'</span>';
+}
+function activeRX(el,mode){
+ for(const b of el.closest('.viewButtons').querySelectorAll('button'))b.setAttribute('aria-pressed',String(+b.dataset.mode===mode));
+}
+function setupRX(el,apply){
+ for(const b of el.closest('.viewButtons').querySelectorAll('button'))b.onclick=()=>{
+  const mode=b.getAttribute('aria-pressed')==='true'?0:+b.dataset.mode;
+  activeRX(el,mode);apply(mode);
+ };
+}
+function modeRX(el){
+ return +(el.closest('.viewButtons').querySelector('[aria-pressed=true]')?.dataset.mode||0);
+}
+function rateAt(c,k,t){
+ if(k==='sum'){
+  const u=rateAt(c,'UL',t),d=rateAt(c,'DL',t);
+  return u==null||d==null?null:u+d;
+ }
+ const r=c.rx[k];
+ if(!r||t<c.first||t>=c.end)return null;
+ const i=idxRX(r.times,t);
+ return i<0||i>=r.rates.length?null:r.rates[i];
+}
+function buildRates(c){
+ const edges=new Set([c.first,c.end]);
+ for(const r of Object.values(c.rx))if(r)for(const t of r.times)if(t>c.first&&t<c.end)edges.add(t);
+ const b=[...edges].sort((a,b)=>a-b);
+ c.rateSegments=[];c.maxRate=0;
+ for(let i=1;i<b.length;i++){
+  const t=(b[i-1]+b[i])/2,UL=rateAt(c,'UL',t),DL=rateAt(c,'DL',t);
+  const sum=UL==null||DL==null?null:UL+DL;
+  c.rateSegments.push({a:b[i-1],b:b[i],UL,DL,sum});
+  c.maxRate=Math.max(c.maxRate,UL??0,DL??0,sum??0);
+ }
+}
+function readRate(c,t){
+ return ['UL','DL','sum'].map(k=>(k==='sum'?'Total':k)+' <b>'+fmtRate(rateAt(c,k,t))+'</b>').join(' &nbsp; ');
+}
+function shadeRate(v){
+ const f=Math.min(1,Math.max(0,v));
+ return 'rgb('+[218,246,225].map((p,i)=>Math.round(p+([0,86,57][i]-p)*f)).join(',')+')';
+}
+function shadedRow(c,x,y,h){
+ const bands=new Map();
+ let pos=0;
+ for(const [a,b,state] of c.parts){
+  if(state!=='both')continue;
+  while(pos<c.rateSegments.length&&c.rateSegments[pos].b<=a)pos++;
+  for(let i=pos;i<c.rateSegments.length;i++){
+   const r=c.rateSegments[i];if(r.a>=b)break;
+   const lo=Math.max(a,r.a),hi=Math.min(b,r.b);
+   if(hi<=lo)continue;
+   const color=r.sum==null?col.unc:shadeRate(Math.round(Math.min(1,r.sum/(2*offeredBytes(c)))*100)/100);
+   bands.set(color,(bands.get(color)||'')+'M'+X(x(lo))+' '+X(y)+'H'+X(x(hi))+'v'+h+'H'+X(x(lo))+'Z');
+  }
+ }
+ return '<g data-rate-row="'+c.n+'" shape-rendering="crispEdges">'+[...bands].map(([color,d])=>'<path d="'+d+'" fill="'+color+'"/>').join('')+'</g>';
+}
+function ratePlot(box,c,a,b){
+ const W=Math.floor(box.getBoundingClientRect().width);
+ if(W<120)return;
+ const left=79,right=23,top=35,last=234,H=282,sw=W-left-right;
+ const target=2*offeredBytes(c),range=c.pairGroup||[c];
+ const highest=Math.max(target,...range.map(r=>r.maxRate)),step=tickStep(highest/5);
+ const ceil=Math.ceil(highest/step)*step,x=t=>left+sw*(t-a)/(b-a),y=v=>last-(last-top)*v/ceil;
+ let h='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" aria-label="Bytes delivered per second versus pass time">';
+ h+=label(0,15,'Delivered bytes/s','start','strong');
+ const first=Math.max(a,c.first),end=Math.min(b,c.end);
+ if(end>first)h+=rect(x(first),top,x(end)-x(first),last-top,'#f5f9fb');
+ for(let i=0;i<=Math.round(ceil/step);i++){
+  const v=i*step;
+  h+=line(left,y(v),W-right,y(v),'#d7e3e8')+label(left-8,y(v)+4,Math.round(v).toLocaleString('en-GB'),'end');
+ }
+ const th=tickStep((b-a)/Math.max(3,Math.floor(sw/86)));
+ const ticks=[a,b];for(let i=Math.ceil(a/th)*th;i<b;i+=th)if(x(i)-left>56&&W-right-x(i)>56)ticks.push(i);
+ for(const t of ticks)h+=line(x(t),top,x(t),last,'#e1e9ed')+label(x(t),last+18,fmt(t,th>=1?1:4),t===b?'end':t===a?'start':'middle');
+ h+=label(left+sw/2,H-5,'Pass time (s)','middle','strong');
+ if(g.peak>=a&&g.peak<=b)h+=line(x(g.peak),top-6,x(g.peak),last,col.peak,1.3,'5 4')+label(Math.min(W-93,Math.max(202,x(g.peak))),16,'Peak '+sec(g.peak),'middle','violet');
+ for(const [event,color] of [[c.ip,col.ip],[c.stop,'#b74636']])if(event!=null&&event>a&&event<b)h+=line(x(event),top,x(event),last,color,1,'3 4');
+ for(const v of [target/2,target])h+=line(left,y(v),W-right,y(v),'#73919d',1.25,'4 4');
+ let any=false;
+ for(const k of ['sum','UL','DL']){
+  let path='',prev=null;
+  for(const s of c.rateSegments){
+   if(s.b<=a||s.a>=b)continue;
+   const v=s[k];
+   if(v==null){prev=null;continue}
+   const x0=X(x(Math.max(a,s.a))),x1=X(x(Math.min(b,s.b))),yv=X(y(v));
+   if(prev===null)path+='M'+x0+' '+yv;else if(prev!==v)path+='V'+yv;
+   path+='H'+x1;prev=v;
+  }
+  if(!path)continue;
+  any=true;
+  h+='<path data-rate="'+k+'" d="'+path+'" stroke="'+paletteRX[k]+'" fill="none" stroke-width="'+(k==='sum'?2.15:1.75)+'" stroke-linejoin="round"'+(k==='DL'?' stroke-dasharray="5 3"':'')+'/>';
+ }
+ if(!any)h+=label(left+sw/2,126,'No timed receiver reports here','middle','strong');
+ h+='<g class="rxGuide" visibility="hidden"><line y1="'+top+'" y2="'+last+'" stroke="#16394a" stroke-dasharray="3 2"/></g></svg>';
+ box.innerHTML=h+'<div class="vline" hidden></div><div class="tip" hidden></div>';
+ box.drawing={a,b,left,right,W,sw,top,last,c,rx:true,rate:true,ceil};
+ box.setAttribute('aria-description','Receiver bytes per second. Each step is one measured interval. Gaps have no timed report. Use the arrow keys to inspect.');
+}
+
+for(const name of ['Main','All','Overview']){
+ const el=$('#rx'+name);
+ el.outerHTML=buttonsRX(name==='All'?'all case charts':name==='Main'?'featured case':'full passes',name,'common');
+}
+function rxButton(name){return buttonsRX('Case '+name,name,'case')}
 function prepareRX(c,data){
  const streams={};
  for(const k of ['UL','DL']){
   const d=c[k]; if(!d){streams[k]=null;continue}
   const [end,count,edge]=data[k],offset=(d.band[0]+d.band[1])/2;
-  const times=[offset],cum=[0];
+  const times=[offset],cum=[0],rates=[];
   for(let i=0;i<end.length;i++){
+   const cs=end[i]-(i?end[i-1]:0);
+   if(!Number.isSafeInteger(cs)||cs<=0||!Number.isSafeInteger(count[i])||count[i]<0)throw Error('Invalid receiver interval');
+   rates.push(count[i]*120000/cs);
    times.push(offset+end[i]/100);cum.push(cum[i]+count[i]*1200);
   }
   if(cum.at(-1)!==d.bytes||times.length!==d.bins+1)throw Error('Receiver totals disagree for case '+c.n);
-  streams[k]={times,cum,edge,unc:(d.band[1]-d.band[0])/2+.005};
+  streams[k]={times,cum,rates,edge,unc:(d.band[1]-d.band[0])/2+.005};
  }
- c.rx=streams;
+ c.rx=streams;buildRates(c);
 }
 function idxRX(ts,q){
  let l=0,r=ts.length;
@@ -277,18 +410,18 @@ function rxTooltip(box,t){
  const {a,b,left,sw,top,last,c,W,compare}=box.drawing;
  t=Math.max(a,Math.min(t,b));box.point=t;
  const l=left+sw*(t-a)/(b-a),tip=box.querySelector('.tip'),v=box.querySelector('.vline'),item=c||compare;
- const r=c?readRX(item,t):'Case '+item.n+' &nbsp; '+readRX(item,t);
- tip.innerHTML='<b>'+flightInfo(t)+'</b><div>'+r+'</div><div>Completed receiver intervals · — unavailable</div>';
+ const r=box.drawing.rate?readRate(item,t):c?readRX(item,t):'Case '+item.n+' &nbsp; '+readRX(item,t);
+ tip.innerHTML='<b>'+flightInfo(t)+'</b><div>'+r+'</div><div>'+(box.drawing.rate?'Interval average · — unavailable':'Completed receiver intervals · — unavailable')+'</div>';
  tip.hidden=v.hidden=false;Object.assign(v.style,{left:l+'px',top:top+'px',height:(last-top)+'px'});
  tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,l+tip.offsetWidth+15>W?l-tip.offsetWidth-12:l+12))+'px';tip.style.top=(top+5)+'px';
 }
 function exportRX(){
- const csv=[['case','trial','link','direction','session','receiver_start_earliest_s','receiver_start_latest_s','receiver_end_earliest_s','receiver_end_latest_s','interval_udp_bytes','cumulative_udp_bytes']];
+ const csv=[['case','trial','link','direction','session','receiver_start_earliest_s','receiver_start_latest_s','receiver_end_earliest_s','receiver_end_latest_s','interval_udp_bytes','cumulative_udp_bytes','interval_duration_s','received_bytes_per_second']];
  for(const c of cases)for(const item of c.pairGroup||[c])for(const k of ['UL','DL']){
   const s=item.rx[k];if(!s)continue;
   for(let i=1;i<s.times.length;i++){
    const bounds=t=>[(t-s.unc).toFixed(6),(t+s.unc).toFixed(6)];
-   csv.push([item.n,item.trial,item===c?'N310-B205mini':'N310-N310',k,item[k].session,...bounds(s.times[i-1]),...bounds(s.times[i]),s.cum[i]-s.cum[i-1],s.cum[i]]);
+   csv.push([item.n,item.trial,item===c?'N310-B205mini':'N310-N310',k,item[k].session,...bounds(s.times[i-1]),...bounds(s.times[i]),s.cum[i]-s.cum[i-1],s.cum[i],(s.times[i]-s.times[i-1]).toFixed(2),s.rates[i-1].toFixed(6)]);
   }
  }
  const url=URL.createObjectURL(new Blob([csv.map(row=>row.join(',')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
@@ -351,13 +484,15 @@ function tickStep(raw){
  const p=10**Math.floor(Math.log10(raw));return [1,2,2.5,5,10].find(v=>v*p>=raw-1e-10)*p;
 }
 function chart(box,c=null){
- if(!c&&$('#rxOverview').getAttribute('aria-pressed')==='true'){
-  const item=index.get(+$('#rxSummaryPick').value);
-  $('#rxOverviewKey').innerHTML='<b>Case '+item.n+'</b>'+metRX(item)+'<span class="rxFine">Grey lines show combined delivery in other full passes.</span>';
+ if(!c&&modeRX($('#rxOverview'))!==0){
+  const item=index.get(+$('#rxSummaryPick').value),rate=modeRX($('#rxOverview'))===1;
+  $('#rxOverviewKey').innerHTML='<b>Case '+item.n+'</b>'+(rate?legendRate(item):metRX(item)+'<span class="rxFine">Grey lines show combined delivery in other full passes.</span>');
+  if(rate)return ratePlot(box,item,0,T);
   return rxPlot(box,null,0,T,item);
  }
  if(c&&c.pairGroup&&c===c.pairGroup[0])chart($('#peer-'+c.n),c.pairGroup[1]);
- if(c&&chartMode.has(c.n))return rxPlot(box,c,...view.get(c.n));
+ if(c&&modeByCase.get(c.n)===1)return ratePlot(box,c,...view.get(c.n));
+ if(c&&modeByCase.get(c.n)===2)return rxPlot(box,c,...view.get(c.n));
 
  const overview=!c, W=Math.floor(box.getBoundingClientRect().width);
  if(W<120)return;
@@ -408,7 +543,8 @@ function chart(box,c=null){
   full.forEach((v,j)=>{
    const y0=baseY+gap*j;
    h+=label(left-7,y0+10,'Case '+v.n,'end','strong');
-   for(const [l,u,k] of v.parts)h+=rect(x(l),y0,x(u)-x(l),strip,col[k]);
+   for(const [l,u,k] of v.parts)if(k!=='both')h+=rect(x(l),y0,x(u)-x(l),strip,col[k]);
+   h+=shadedRow(v,x,y0,strip);
    if(v.ip!=null)h+=circle(x(v.ip),y0+strip/2);
    if(v.stop!=null)h+=diamond(x(v.stop),y0+strip/2);
   })
@@ -456,7 +592,7 @@ function chart(box,c=null){
 }
 function inspect(box,time){
  const c=box.drawing.c;
- if(c?.pairGroup){
+ if(box.id!=='overview'&&c?.pairGroup){
   const peer=$((c===c.pairGroup[0]?'#peer-':'#chart-')+c.n);
   if(peer.drawing)inspectOne(peer,time);
  }
@@ -471,7 +607,11 @@ function inspectOne(box,time){
  let s='<b>'+flightInfo(time)+'</b><span>'+N(value(time,3),2)+' dB DL free-space loss</span>';
  for(const item of c?[c]:full){
   let k=status(item,time),str=keyNames[k];
-  if(k==='one'||k==='unc')str='UL '+direction(item.UL,time)+' · DL '+direction(item.DL,time);
+  if(!c&&k==='both'){
+    const rate=rateAt(item,'sum',time);
+    str=fmtRate(rate)+(rate==null?'':' · '+N(rate/(2*offeredBytes(item))*100,0)+'% of offered');
+   }
+   if(k==='one'||k==='unc')str='UL '+direction(item.UL,time)+' · DL '+direction(item.DL,time);
   s+='<div><em>Case '+item.n+'</em> &nbsp;'+str+'</div>';
   if(c&&k!=='skip'){
    const w=item.windows.find(w=>w[0]<=time&&time<w[1]);
@@ -485,7 +625,7 @@ function inspectOne(box,time){
 }
 function clearTip(box){
  const c=box.drawing?.c;
- const boxes=c?.pairGroup?[$('#chart-'+c.n),$('#peer-'+c.n)]:[box];
+ const boxes=box.id!=='overview'&&c?.pairGroup?[$('#chart-'+c.n),$('#peer-'+c.n)]:[box];
  for(const el of boxes){el.querySelectorAll('.vline,.tip').forEach(e=>e.hidden=true);el.point=null}
 }
 for(const box of $$('.trace')){
@@ -532,25 +672,32 @@ function filter(){
  }
  $('#count').textContent=n+' of '+cases.length;redraw();
 }
-function setDelivery(c,on,paint=true){
- if(on)chartMode.add(c.n);else chartMode.delete(c.n);
+function setDelivery(c,mode,paint=true){
+ modeByCase.set(c.n,mode);
  const el=$('#case-'+c.n);
- el.querySelector('.rxBtn').setAttribute('aria-pressed',String(on));
- el.querySelector('.rxBar').hidden=!on;el.querySelector('.metrics').hidden=on;el.querySelector('.tray').hidden=on;
+ activeRX(el.querySelector('.rxBtn'),mode);
+ el.querySelector('.metrics').hidden=mode!==0;el.querySelector('.tray').hidden=mode!==0;
+ el.querySelectorAll('.rxBar').forEach((bar,i)=>{
+   const item=i?c.pairGroup[1]:c;
+   bar.hidden=mode===0&&i===0;
+   bar.classList.toggle('rateView',mode===1);
+   bar.innerHTML=mode===1?legendRate(item)+'<span class="rxFine">Received '+prettyMB(totalRX(item))+'</span>':rxLegend(item);
+ });
  if(paint&&!el.hidden)chart($('#chart-'+c.n),c);
 }
 function groupButton(){
- const on=chartMode.size===cases.length;
- $('#rxAll').setAttribute('aria-pressed',String(on));$('#plot-key').hidden=on;$('#rxAllKey').hidden=!on;
+ const modes=new Set(cases.map(c=>modeByCase.get(c.n)||0));
+ const m=modes.size===1?[...modes][0]:-1;
+ activeRX($('#rxAll'),m);$('#plot-key').hidden=m>0;$('#rxAllKey').hidden=m<=0;
+ $('#rxAllKey').textContent=m===1?'Receiver bytes/s · Blue UL, dashed orange DL, green combined. Gaps mean no timed report.':'Received volume · Blue UL, dashed orange DL, green total. Gaps mean no timed report.';
 }
-for(const c of cases)$('#case-'+c.n+' .rxBtn').onclick=()=>{setDelivery(c,!chartMode.has(c.n));groupButton()};
-function allDelivery(on){for(const c of cases)setDelivery(c,on,false);groupButton();redraw()}
-$('#rxAll').onclick=()=>allDelivery(chartMode.size!==cases.length);
-$('#rxOverview').onclick=()=>{
- const el=$('#rxOverview'),on=el.getAttribute('aria-pressed')!=='true';
- el.setAttribute('aria-pressed',String(on));$('#rxSummaryPick').hidden=!on;
- $('#overview-key').hidden=on;$('#rxOverviewKey').hidden=!on;chart($('#overview'));
-};
+for(const c of cases)setupRX($('#rx-'+c.n),m=>{setDelivery(c,m);groupButton()});
+function allDelivery(m){for(const c of cases)setDelivery(c,+m,false);groupButton();redraw()}
+setupRX($('#rxAll'),allDelivery);
+setupRX($('#rxOverview'),m=>{
+ $('#rxSummaryPick').hidden=!m;$('#overview-key').hidden=!!m;$('#densityGuide').hidden=!!m;
+ $('#rxOverviewKey').hidden=!m;chart($('#overview'));
+});
 $('#rxSummaryPick').onchange=()=>chart($('#overview'));
 
 $('#group').onchange=filter;$('#ordinate').onchange=()=>allDelivery(false);
@@ -589,10 +736,11 @@ const plot=elt('fOrbit'), focus=elt('focusId');
 let close=false, cursor=485, getTime, move;
 const inspectRate=v=>v==null?'No data':v.toFixed(1)+' kbit/s';
 const normalKey=document.querySelector('.f-Legend').innerHTML;
-elt('rxMain').onclick=()=>{const el=elt('rxMain');el.setAttribute('aria-pressed',String(el.getAttribute('aria-pressed')!=='true'));drawFocus()};
+setupRX(elt('rxMain'),()=>drawFocus());
 function drawVolume(c,short,start,finish){
  const keys=document.querySelector('.f-Legend');
- if(elt('rxMain').getAttribute('aria-pressed')!=='true'){
+ const rate=modeRX(elt('rxMain'))===1;
+ if(!modeRX(elt('rxMain'))){
   keys.innerHTML=normalKey;plot.setAttribute('aria-label','Satellite elevation and service. Use arrow keys to inspect.');return false;
  }
  elt('passTitle').textContent='Case '+c.n+(short?' · Interrupted at '+c.end.toFixed(1)+' s':' · Full pass');
@@ -600,16 +748,16 @@ function drawVolume(c,short,start,finish){
  elt('fNumbers').innerHTML=items.map(([name,v,s])=>'<div><span>'+name+'</span><strong>'+prettyMB(v)+'</strong><small>'+exactRX(v)+' · '+s+'</small></div>').join('')+'<div><span>First IP</span><strong>'+sec(c.ip)+'</strong><small>Pass clock</small></div>';
  keys.innerHTML='<span><i style="background:#1367ad"></i>Uplink</span><span><i style="background:#c15a13"></i>Downlink · dashed</span><span><i class="fPeak"></i>Peak elevation</span>';
  keys.insertAdjacentHTML('beforeend','<span><i></i>Combined</span>');
- elt('focusNotes').textContent='Hover for cumulative bytes at the end of reported receiver intervals. Blank regions have no timed record. The sum requires both streams. Timing uncertainty is ±'+N(c.rx.UL.unc,2)+' s for UL and ±'+N(c.rx.DL.unc,2)+' s for DL.';
- rxPlot(plot,c,start,finish);
- plot.setAttribute('aria-label','Cumulative received bytes. Use arrow keys to inspect.');
+ elt('focusNotes').textContent=(rate?'Hover for delivered bytes/s. Each step uses the actual interval duration. Dashed guides mark the per-direction and combined offered rates.':'Hover for cumulative bytes at the end of reported receiver intervals.')+' Blank regions have no timed record. The sum requires both streams. Timing uncertainty is ±'+N(c.rx.UL.unc,2)+' s for UL and ±'+N(c.rx.DL.unc,2)+' s for DL.';
+ if(rate)ratePlot(plot,c,start,finish);else rxPlot(plot,c,start,finish);
+ plot.setAttribute('aria-label',(rate?'Delivered bytes per second':'Cumulative received bytes')+'. Use arrow keys to inspect.');
  const D=plot.drawing;
  getTime=ev=>start+(ev.clientX-plot.getBoundingClientRect().left-D.left)/D.sw*(finish-start);
  move=t=>{
   cursor=Math.min(finish,Math.max(start,t));
   const mark=plot.querySelector('.rxGuide');
   mark.setAttribute('visibility','visible');mark.setAttribute('transform','translate('+(D.left+D.sw*(cursor-start)/(finish-start))+' 0)');
-  elt('fRead').innerHTML='<b>'+flightInfo(cursor)+'</b><span>'+readRX(c,cursor)+'</span>';
+  elt('fRead').innerHTML='<b>'+flightInfo(cursor)+'</b><span>'+(rate?readRate(c,cursor):readRX(c,cursor))+'</span>';
  };move(cursor);return true;
 }
 
