@@ -47,16 +47,22 @@ a{color:#006753;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{
 .viewButtons .viewBtn:hover:not([aria-pressed=true]){background:#e8f4f0}
 .viewButtons .rxBtn[aria-pressed=true]::before{content:none}
 #densityGuide:not([hidden]){display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:13px;color:#42596b;margin:4px 0 11px}
-#densityGuide i{height:12px;width:154px;border-radius:3px;background:linear-gradient(to right,#daf6e1,#005639);box-shadow:inset 0 0 0 1px #07362223}
+#densityGuide i{height:12px;width:154px;border-radius:3px;background:var(--delivery-ramp);box-shadow:inset 0 0 0 1px #07362223}
 #densityGuide b{color:#13463a}
 .rateExplain{margin-left:7px}.rateUL{color:#1367ad}.rateDL{color:#b2530f}.rateSum{color:#007660}
 .rateUL,.rateDL,.rateSum{font-weight:650}.rateUL:before,.rateDL:before,.rateSum:before{display:inline-block;width:25px;content:"";vertical-align:middle;border-top:3px solid;margin-right:6px}
 .rateDL:before{border-top-style:dashed}
 #overview .tip{line-height:1.28;font-size:12px}.rxBar.rateView{gap:7px 18px}
+</style><style>
+:root{--delivery-ramp:linear-gradient(to right,#8e2522,#d46936 25%,#ecce72 50%,#79af75 75%,#005639)}
+.legend b.service-ramp,.f-Legend i.service-ramp,.ratekey i.service-ramp{background:var(--delivery-ramp);width:100px;height:10px;border-radius:3px;box-shadow:inset 0 0 0 1px #07362223;display:inline-block}
+.ratekey i.service-ramp{width:182px;margin:0 6px;vertical-align:middle}
+.service-key{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.service-key span{white-space:nowrap}
 </style></head>
 <body><main id="top">
 <header class="new-head">
-<div class="mast"><span>Quaresma &nbsp; / &nbsp; NTN-TDL-C &nbsp; / &nbsp; STARLINK-4254</span><span style="text-transform:none">Luxembourg &nbsp; · &nbsp; <time datetime="2026-12-19T15:31+01:00" title="Updated in Luxembourg">12–19 December 2026 15:31</time></span></div>
+<div class="mast"><span>Quaresma &nbsp; / &nbsp; NTN-TDL-C &nbsp; / &nbsp; STARLINK-4254</span><span style="text-transform:none">Luxembourg &nbsp; · &nbsp; <time datetime="2026-12-19T15:34+01:00" title="Updated in Luxembourg">12–19 December 2026 15:34</time></span></div>
 <h1>Two-way service across the satellite pass</h1>
 <p class="lead">Case 131 delivered <b>92.7636 MB</b> (46.2804 MB uplink and 46.4832 MB downlink). Both receivers reported traffic over at least 60.15% of visibility. The terminal tested the RLC poll repair at 1,000 kbit/s each way. Both directions met the 900 kbit/s minimum from 210 to 510 s. Ping p95 was 11.454 s over those 300 s, above the 500 ms limit. From 250 to 510 s, both rates held and ping p95 was 220 ms for 260 s.</p>
 <nav class="quick" aria-label="Report sections"><a href="#case-131">Latest run ↓</a><a href="#wire113">Cable check ↓</a><a href="#qualification">Rate decisions ↓</a><a href="#all-runs">All 77 plots ↓</a></nav>
@@ -66,7 +72,7 @@ a{color:#006753;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{
 <div class="f-options"><label>Pass <select id="focusId"><option value="131">131 · 1000 kbit/s</option><option value="128">128 · 1000 kbit/s</option><option value="127">127 · 1000 kbit/s</option><option value="126">126 · 800 kbit/s</option><option value="125">125 · 800 kbit/s</option><option value="123">123 · 800 kbit/s</option><option value="122">122 · Late capture</option><option value="121">121 · Second search</option><option value="119">119 · Later recording</option><option value="118">118 · Uplink retry</option><option value="117">117 · CCCH guard</option><option value="116">116 · DL MCS floor 3</option><option value="115">115 · Single-link repeat</option><option value="114">114 · Case 111 software after inspection</option><option value="113">113 · After inspection</option><option value="111">111 · Before inspection</option><option value="110">110 · Before inspection</option><option value="98">98 · Earlier 600 kbit/s pass</option></select></label>
 <button type="button" class="rxBtn" id="rxMain" aria-pressed="false">Cumulative bytes</button><div class="scope-choice"><button id="whole113" aria-pressed="true">Full pass</button><button id="fall113" aria-pressed="false">450–565 s</button></div></div></div>
 <div id="fNumbers"></div>
-<div class="f-Legend"><span><i></i>Both receivers got data</span><span><i class="fGap"></i>Two-way delivery unconfirmed</span><span><i class="fEnd"></i>Outside recording</span><span><i class="fPeak"></i>Peak elevation</span></div>
+<div class="f-Legend"><span>0% <i class="service-ramp"></i> 100% combined</span><span><i style="background:#65378e"></i>Above offer</span><span><i class="fGap"></i>Two-way delivery unconfirmed</span><span><i class="fEnd"></i>Outside recording</span><span><i class="fPeak"></i>Peak elevation</span></div>
 <div id="fOrbit" tabindex="0" role="group" aria-label="Satellite elevation by time. Point or use the arrow keys to inspect delivery."></div>
 <div id="fRead" aria-live="polite"></div>
 <p class="fine" id="focusNotes"></p><details id="rxInfo"><summary>How received bytes are counted</summary>
@@ -88,14 +94,14 @@ a{color:#006753;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{
 
 <noscript>Enable JavaScript locally to draw the 77 plots. The data are embedded in this file.</noscript>
 <section class="container" id="qualification" aria-label="Rate qualification">
-<div class="row"><div><div class="kicker">NTN-TDL-C · 14–18 December</div><h2>Rate decisions for complete and interrupted passes</h2></div></div>
+<div class="row"><div><div class="kicker">NTN-TDL-C · Rate progression</div><h2>Rate decisions for complete and interrupted passes</h2></div></div>
 <p class="fine">Offered load and minimum received rates are in kbit/s per direction. Coverage counts time when <b>both receivers report data</b>, even when delivery is slow. The separate five-minute test requires each direction to reach 90% of the offered load in every 10 s window, with the original connection intact and a ping round-trip p95 below 500 ms over five minutes. Qualification uses the B205mini terminal. Cases 121 and 122 cleared 600 kbit/s each way.</p>
 <div class="tablewrap"><table><thead><tr><th>Pass</th><th>Offered</th><th>Minimum</th><th>Coverage</th><th>First qualifying 300 s</th><th>Ping p95</th><th>Decision</th></tr></thead><tbody><tr><td><a href="#case-92">Case 92</a></td><td>200</td><td>180</td><td>59.55%</td><td>190–490 s</td><td>140.0 ms</td><td>Accepted by rounding</td></tr><tr><td><a href="#case-93">Case 93</a></td><td>400</td><td>360</td><td>63.03%</td><td>—</td><td>—</td><td>Below target</td></tr><tr><td><a href="#case-94">Case 94</a></td><td>400</td><td>360</td><td>51.05%</td><td>—</td><td>—</td><td>Below target</td></tr><tr><td><a href="#case-95">Case 95</a></td><td>400</td><td>360</td><td>60.53%</td><td>210–510 s</td><td>174.0 ms</td><td>Met numerical criteria</td></tr><tr><td><a href="#case-96">Case 96</a></td><td>600</td><td>540</td><td>61.66%</td><td>—</td><td>—</td><td>Below target</td></tr><tr><td><a href="#case-97">Case 97</a></td><td>600</td><td>540</td><td>60.35%</td><td>—</td><td>—</td><td>Below target</td></tr><tr><td><a href="#case-98">Case 98</a></td><td>600</td><td>540</td><td>60.40%</td><td>—</td><td>—</td><td>Below target</td></tr><tr><td><a href="#case-99">Case 99</a></td><td>600</td><td>540</td><td>57.63%</td><td>—</td><td>—</td><td>Interrupted · no pass</td></tr><tr><td><a href="#case-100">Case 100</a></td><td>600</td><td>540</td><td>10.52%</td><td>—</td><td>—</td><td>Interrupted · no pass</td></tr><tr><td><a href="#case-102">Case 102</a></td><td>600</td><td>540</td><td>48.74–49.22%</td><td>—</td><td>—</td><td>Below target · DL timeout</td></tr><tr><td><a href="#case-103">Case 103</a></td><td>600</td><td>540</td><td>47.01–47.48%</td><td>—</td><td>—</td><td>Below target · DL timeout</td></tr><tr><td><a href="#case-104">Case 104</a></td><td>600</td><td>540</td><td>46.69–47.06%</td><td>—</td><td>—</td><td>Below target · DL timeout</td></tr><tr><td><a href="#case-105">Case 105</a></td><td>600</td><td>540</td><td>44.96–45.17%</td><td>—</td><td>—</td><td>Below target · DL timeout</td></tr><tr><td><a href="#case-106">Case 106</a></td><td>600</td><td>540</td><td>46.67%</td><td>—</td><td>—</td><td>Interrupted · no pass</td></tr><tr><td><a href="#case-107">Case 107</a></td><td>600</td><td>540</td><td>46.09–46.32%</td><td>—</td><td>—</td><td>Below target · DL timeout</td></tr><tr><td><a href="#case-108">Case 108</a></td><td>600</td><td>540</td><td>47.35–48.52%</td><td>—</td><td>—</td><td>Below target · DL timeout</td></tr><tr><td><a href="#case-109">Case 109</a></td><td>600</td><td>540</td><td>46.66–46.90%</td><td>—</td><td>—</td><td>Below target · DL timeout</td></tr><tr><td><a href="#case-110">Case 110</a></td><td>600</td><td>540</td><td>41.55–42.14%</td><td>—</td><td>—</td><td>Below target · DL timeout</td></tr><tr><td><a href="#case-111">Case 111</a></td><td>600</td><td>540</td><td>43.78–44.01%</td><td>—</td><td>—</td><td>Below target · DL timeout</td></tr><tr><td><a href="#case-113">Case 113</a></td><td>600</td><td>540</td><td>37.11–37.14%</td><td>—</td><td>—</td><td>Interrupted · no pass</td></tr><tr><td><a href="#case-114">Case 114</a></td><td>600</td><td>540</td><td>49.95–51.84%</td><td>—</td><td>—</td><td>Below target</td></tr><tr><td><a href="#case-115">Case 115</a></td><td>600</td><td>540</td><td>42.11–43.72%</td><td>—</td><td>—</td><td>Below target</td></tr><tr><td><a href="#case-116">Case 116</a></td><td>600</td><td>540</td><td>34.75–34.78%</td><td>—</td><td>—</td><td>UE abort</td></tr><tr><td><a href="#case-117">Case 117</a></td><td>600</td><td>540</td><td>48.79–49.06%</td><td>—</td><td>—</td><td>Below target</td></tr><tr><td><a href="#case-118">Case 118</a></td><td>600</td><td>540</td><td>57.21–57.34%</td><td>190–490 s</td><td>119 ms</td><td>Below target</td></tr><tr><td><a href="#case-119">Case 119</a></td><td>600</td><td>540</td><td>58.40–58.45%</td><td>180–480 s</td><td>147 ms</td><td>Below target</td></tr><tr><td><a href="#case-120">Case 120</a></td><td>600</td><td>540</td><td>—</td><td>—</td><td>—</td><td>Stopped before IP</td></tr><tr><td><a href="#case-121">Case 121</a></td><td>600</td><td>540</td><td>61.44–61.47%</td><td>180–480 s</td><td>136 ms</td><td>Meets target</td></tr><tr><td><a href="#case-122">Case 122</a></td><td>600</td><td>540</td><td>62.14–62.17%</td><td>190–490 s</td><td>143 ms</td><td>Meets target</td></tr><tr><td><a href="#case-123">Case 123</a></td><td>800</td><td>720</td><td>61.08–61.12%</td><td>—</td><td>—</td><td>RTT above limit</td></tr><tr><td><a href="#case-124">Case 124</a></td><td>800</td><td>720</td><td>—</td><td>—</td><td>—</td><td>Registration failed</td></tr><tr><td><a href="#case-125">Case 125</a></td><td>800</td><td>720</td><td>12.47–12.48%</td><td>—</td><td>—</td><td>Emulator deadline</td></tr><tr><td><a href="#case-126">Case 126</a></td><td>800</td><td>720</td><td>60.29–60.32%</td><td>190–490 s</td><td>148 ms</td><td>Meets target</td></tr><tr><td><a href="#case-127">Case 127</a></td><td>1000</td><td>900</td><td>58.99–59.03%</td><td>—</td><td>—</td><td>Below coverage</td></tr><tr><td><a href="#case-128">Case 128</a></td><td>1000</td><td>900</td><td>59.67–59.71%</td><td>—</td><td>—</td><td>Below coverage</td></tr><tr><td><a href="#case-129">Case 129</a></td><td>1000</td><td>900</td><td>—</td><td>—</td><td>—</td><td>No IP session</td></tr><tr><td><a href="#case-130">Case 130</a></td><td>1000</td><td>900</td><td>—</td><td>—</td><td>—</td><td>No IP session</td></tr><tr><td><a href="#case-131">Case 131</a></td><td>1000</td><td>900</td><td>60.15–60.17%</td><td>—</td><td>11.454 s (210–510 s)</td><td>Latency only</td></tr></tbody></table></div>
 <p class="fine bottomnote">The coverage target is 60% of 693.15 s. Case 92 was accepted at whole-percent precision. A dash means no qualifying interval. Interrupted trials show observed coverage against the planned visibility. Unmeasured time is left blank. Case 99 met the rate and delay conditions from 200 to 500 s but ended early. These decisions are independent of the interactive colour scale below.</p></section>
 <section class="container" aria-label="Comparison of full passes">
 <div class="row"><div><div class="kicker">Full passes</div><h2>Same orbit, different service windows</h2></div><div class="rxTools"><select hidden id="rxSummaryPick" aria-label="Highlight full pass"></select><button type="button" class="rxBtn" aria-pressed="false" id="rxOverview">Cumulative bytes</button></div></div>
 <div class="rxBar" id="rxOverviewKey" hidden></div><div class="legend summarylegend" id="overview-key"></div>
-<div id="densityGuide"><b>Two-way delivery</b><span>Low</span><i></i><span>Full offered rate</span><span class="rateExplain">Green intensity shows combined UL + DL bytes/s as a share of the total offered in that case. Dark green includes rates above target. Both directions must deliver data.</span></div>
+<div id="densityGuide"><b>Two-way delivery</b><span>0%</span><i></i><span>100%</span><span class="rateExplain">Combined received bytes/s relative to the combined offer for that case. The purple edge marks delivery above the offer. Each direction must report data for a two-way rate.</span></div>
 <div class="trace" id="overview" tabindex="0" role="group" aria-label="Elevation and two-way receiver evidence for all full passes. Use arrow keys to inspect."></div>
 <div class="tablewrap"><table id="compare"><thead><tr><th>Full pass</th><th>Offered each way</th><th>UL / DL (MB)</th><th>Total (MB)</th><th>First IP · elevation</th><th>Two-way traffic¹</th><th>UL / DL, 295–450 s</th><th>UL / DL, 480–600 s</th><th>Scheduling stopped</th></tr></thead><tbody></tbody></table></div>
 <p class="fine bottomnote">¹ Total overlap of receiver intervals containing data in both directions. The intervals are about one second long. An interval can count even if few packets arrived or the packets were late. Rates are in kbit/s. A dash means insufficient evidence.</p>
@@ -103,7 +109,7 @@ a{color:#006753;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{
 <p><strong>Starting a link differs from keeping it.</strong> Case 82 started at 516 s and never obtained IP. Case 88 was already carrying traffic at the same position. Elevation alone cannot predict whether access will succeed.</p></div>
 <div class="switches"><label for="cut">Explore both directions averaging at least <input id="cut" type="number" min="1" max="1200" step="1" value="180" required> kbit/s</label><button id="cutreset">Reset</button><span class="info">Longest sequence of qualifying 10 s windows</span></div>
 <p id="compare-rate" class="qualification" aria-live="polite"></p>
-<p class="fine bottomnote">The 180 kbit/s starting value is an exploratory display choice at 90% of the original 200 kbit/s load. Each 10 s window uses whole receiver reports covering at least 8 s per direction. The colour scale uses this absolute value for every run. The new pass notes use 90% of the rate offered in that run.</p>
+<p class="fine bottomnote">The 180 kbit/s starting value is an exploratory display choice at 90% of the original 200 kbit/s load. Each 10 s window uses whole receiver reports covering at least 8 s per direction. This control changes only the interval comparison above. The charts always use the offered rate for each pass.</p>
 </section>
 <details class="method"><summary>Is full-pass stability a fair target? How to read the measurements</summary>
 <div class="fine"><p><b>Use the full pass to test acquisition, service and recovery.</b> Demanding 200 kbit/s at every visible elevation also requires enough link margin at the edges. At the two horizons the slant range is about 2,481 and 2,490 km. Near the peak it is about 472 km. Modelled downlink free-space loss therefore rises by about 14.4 dB at either edge. That is one propagation term. The measurements do not establish a physical cutoff or a minimum usable elevation.</p>
@@ -133,9 +139,9 @@ a{color:#006753;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const {orbit:g,cases}=JSON.parse($('#source').textContent), full=cases.filter(c=>c.full&&c.UL&&c.DL), T=g.duration, tr=g.geometry;
 const N=(v,k=1)=>v==null?'—':Number(v).toFixed(k), sec=v=>v==null?'—':N(v)+' s',pair=v=>v.map(x=>N(x,1)).join(' / '), fmt=(v,k=2)=>Number(v.toFixed(k)).toString();
-const col={both:'#007963',wait:'#b26908',one:'#2d69ab',zero:'#bd4234',unc:'#798894',skip:'#b5c3cd',peak:'#7354a4',ip:'#143649'};
-const keyNames={both:'Both receive traffic',wait:'Waiting for IP',one:'One receiver positive',zero:'Both report zero',unc:'Evidence incomplete',skip:'Outside run'};
-const legend=(overview=false)=>Object.entries(keyNames).filter(([k])=>!(overview&&k==='skip')).map(([k,v])=>'<span><b '+(k==='skip'?'class="gap"':'style="background:'+col[k]+'"')+'></b>'+v+'</span>').join('')+'<span><b class="ip"></b>First IP</span><span><b class="stop"></b>Scheduling stop</span><span><b class="peak"></b>Peak elevation</span>';
+const col={both:'#007963',wait:'#b26908',one:'#2d69ab',zero:'#8e2522',unc:'#798894',skip:'#b5c3cd',peak:'#7354a4',ip:'#143649'};
+const keyNames={both:'Combined delivery',wait:'Waiting for IP',one:'One receiver positive',zero:'Both report zero',unc:'Evidence incomplete',skip:'Outside run'};
+const legend=(overview=false)=>Object.entries(keyNames).filter(([k])=>!(overview&&k==='skip')).map(([k,v])=>k==='both'?'<span><b class="service-ramp"></b> 0–100% of combined offer</span><span><b style="background:#65378e"></b> Above 100%</span>':'<span><b '+(k==='skip'?'class="gap"':'style="background:'+col[k]+'"')+'></b>'+v+'</span>').join('')+'<span><b class="ip"></b>First IP</span><span><b class="stop"></b>Scheduling stop</span><span><b class="peak"></b>Peak elevation</span>';
 $('#overview-key').innerHTML=legend(true);$('#plot-key').innerHTML=legend();
 function value(t,k=1){
  let a=0,b=tr.length-1;
@@ -173,38 +179,24 @@ function longest(c,min){
  return best;
 }
 const threshold=()=>Math.min(1200,Math.max(0,+$('#cut').value));
-const hue=r=>r==null?'#e4e9ec':r===0?'#ac3b30':r>=threshold()?'#006c5d':r>=Math.round(threshold()*2/3*10)/10?'#65afa3':'#e5a84d';
-const firstOfferedColorCase=131;
-const usesOfferedColor=c=>c.n>=firstOfferedColorCase&&Number.isFinite(c.offered)&&c.offered>0;
+const firstOfferedColorCase=131; // First published in Case 131. Normalized colors now cover all recorded cases.
 const rateMissing='#e4e9ec',rateAbove='#65378e';
-const rateRed=[142,37,34],rateAmber=[236,206,114],rateGreen=[0,86,57];
-function offeredHue(rate,offered){
- if(!Number.isFinite(rate)||!Number.isFinite(offered)||offered<=0)return rateMissing;
- if(rate>offered)return rateAbove;
- const fraction=Math.max(0,rate/offered);
- const low=fraction<=.5?rateRed:rateAmber,high=fraction<=.5?rateAmber:rateGreen;
- const weight=fraction<=.5?2*fraction:2*fraction-1;
- return 'rgb('+low.map((value,i)=>Math.round(value+(high[i]-value)*weight)).join(',')+')';
+const anchors=[[142,37,34],[212,105,54],[236,206,114],[121,175,117],[0,86,57]];
+function deliveredColor(f){
+ if(!Number.isFinite(f))return rateMissing;
+ const v=Math.max(0,Math.min(1,f))*4,i=Math.min(3,Math.floor(v)),a=anchors[i],b=anchors[i+1];
+ return 'rgb('+a.map((x,j)=>Math.round(x+(b[j]-x)*(v-i))).join(',')+')';
 }
-const caseRateColor=(c,rate)=>usesOfferedColor(c)?offeredHue(rate,c.offered):hue(rate);
 function caseRateLegend(c){
- if(!usesOfferedColor(c))return '<span class="ratekey"></span>';
- const swatches=[0,.5,1].map(f=>{
-  const rate=f*c.offered;
-  return '<i style="background:'+offeredHue(rate,c.offered)+'"></i> '+(100*f)+'% ('+N(rate,1)+' kbit/s)';
- });
- swatches.push('<i style="background:'+rateAbove+'"></i> Above 100%',
-               '<i style="background:'+rateMissing+'"></i> Insufficient data');
- return '<span class="case-rate-key ratekey" data-offered-scale="1" aria-label="Delivered rate as a share of the offered rate per direction">'+swatches.join(' &nbsp; ')+'</span>';
+ return '<span class="ratekey service-key" data-offered-scale="1"><span>0% <i class="service-ramp"></i> 100% ('+N(c.offered??200,0)+' kbit/s)</span><span><i style="background:'+rateAbove+'"></i> Above 100%</span><span><i style="background:'+rateMissing+'"></i> Unmeasured</span></span>';
 }
-
 function updateThreshold(){
  const a=$('#cut'); if(!a.checkValidity()||a.value==='')return;
  $('#compare-rate').innerHTML=full.map(c=>{
    if(c.n===115)return '<b>Case 115</b> '+(threshold()===540?'250–490 s (estimated)':'DL clock uncertainty');const [u,v]=longest(c,threshold());
    return '<b>Case '+c.n+'</b> &nbsp;'+(!c.windows.some(r=>r[2]!=null&&r[3]!=null)?'insufficient paired reports':u===v?'no qualifying window':u+'–'+v+' s ('+(v-u)+' s)');
  }).join('&emsp; · &emsp;');
- $$('.ratekey:not([data-offered-scale])').forEach(l=>{l.innerHTML='<i style="background:#006c5d"></i> ≥'+threshold()+' &nbsp; <i style="background:#65afa3"></i> '+fmt(Math.round(threshold()*2/3*10)/10,1)+' to &lt;'+threshold()+' &nbsp; <i style="background:#e5a84d"></i> below '+fmt(Math.round(threshold()*2/3*10)/10,1)+' &nbsp; <i style="background:#ac3b30"></i> zero &nbsp; <i style="background:#e4e9ec"></i> insufficient data';});
+
 }
 $('#compare tbody').innerHTML=full.map(c=>'<tr><td><a href="#case-'+c.n+'">Case '+c.n+'</a></td><td>'+(c.offered||200)+' kbit/s</td><td>'+N(c.UL.bytes/1e6,3)+' / '+N(c.DL.bytes/1e6,3)+'</td><td class="rxNum">'+N((c.UL.bytes+c.DL.bytes)/1e6,4)+'</td><td>'+sec(c.ip)+' · '+N(c.ipEl)+'°</td><td>'+sec(c.total)+'</td><td>'+pair(c.selected[295])+'</td><td>'+pair(c.selected[480])+'</td><td>'+sec(c.stop)+' · '+N(c.stopEl)+'°</td></tr>').join('');
 $('#hashes').innerHTML='<p>Trajectory SHA-256 &nbsp; <code>'+g.sha+'</code><br>Orbit TLE SHA-256 &nbsp; <code>'+g.tle+'</code></p>';
@@ -267,25 +259,49 @@ function buildRates(c){
 function readRate(c,t){
  return ['UL','DL','sum'].map(k=>(k==='sum'?'Total':k)+' <b>'+fmtRate(rateAt(c,k,t))+'</b>').join(' &nbsp; ');
 }
-function shadeRate(v){
- const f=Math.min(1,Math.max(0,v));
- return 'rgb('+[218,246,225].map((p,i)=>Math.round(p+([0,86,57][i]-p)*f)).join(',')+')';
-}
-function shadedRow(c,x,y,h){
- const bands=new Map();
+// Use a single transfer function. The purple edge identifies catch-up without obscuring the rate.
+function eachTwoWay(c,left,right,visit){
  let pos=0;
  for(const [a,b,state] of c.parts){
-  if(state!=='both')continue;
+  if(state!=='both'||b<=left||a>=right)continue;
   while(pos<c.rateSegments.length&&c.rateSegments[pos].b<=a)pos++;
   for(let i=pos;i<c.rateSegments.length;i++){
    const r=c.rateSegments[i];if(r.a>=b)break;
-   const lo=Math.max(a,r.a),hi=Math.min(b,r.b);
-   if(hi<=lo)continue;
-   const color=r.sum==null?col.unc:shadeRate(Math.round(Math.min(1,r.sum/(2*offeredBytes(c)))*100)/100);
-   bands.set(color,(bands.get(color)||'')+'M'+X(x(lo))+' '+X(y)+'H'+X(x(hi))+'v'+h+'H'+X(x(lo))+'Z');
+   const lo=Math.max(a,r.a,left),hi=Math.min(b,r.b,right);
+   if(hi>lo)visit(lo,hi,r.sum==null?null:r.sum/(2*offeredBytes(c)));
   }
  }
- return '<g data-rate-row="'+c.n+'" shape-rendering="crispEdges">'+[...bands].map(([color,d])=>'<path d="'+d+'" fill="'+color+'"/>').join('')+'</g>';
+}
+function serviceBand(c,key,x,y,h,left,right){
+ const bands=new Map();let above='';
+ function add(a,b,f){
+  const color=deliveredColor(f);
+  const x1=X(x(a)),x2=X(x(b));if(x2<=x1)return;
+  const path='M'+x1+' '+y+'H'+x2;
+  bands.set(color,(bands.get(color)||'')+path+'v'+h+'H'+x1+'Z');
+  if(f>1)above+=path+'v'+Math.min(3,h*.28)+'H'+x1+'Z';
+ }
+ if(key==='sum')eachTwoWay(c,left,right,add);
+ else{
+  const r=c.rx[key];
+  if(r)for(let i=0;i<r.rates.length;i++){
+   const a=Math.max(left,c.first,r.times[i]),b=Math.min(right,c.end,r.times[i+1]);
+   if(a<b)add(a,b,r.rates[i]==null?null:r.rates[i]/offeredBytes(c));
+  }
+ }
+ const field=key==='sum'?'data-rate-row="'+c.n+'"':'data-receiver-rate="'+key+'"';
+ return '<g '+field+' shape-rendering="crispEdges">'+[...bands].map(([color,d])=>'<path d="'+d+'" fill="'+color+'"/>').join('')+(above?'<path data-above-offer="1" d="'+above+'" fill="'+rateAbove+'"/>':'')+'</g>';
+}
+function shadedRow(c,x,y,h){return serviceBand(c,'sum',x,y,h,0,T)}
+function rateCurve(c,a,b,x,y){
+ const colors=new Map();let above='';
+ eachTwoWay(c,a,b,(l,u,f)=>{
+  const color=deliveredColor(f);
+  const d='M'+X(x(l))+','+X(y(l))+'L'+X(x(u))+','+X(y(u));
+  colors.set(color,(colors.get(color)||'')+d);
+  if(f>1)above+=d;
+ });
+ return '<g data-rate-curve="'+c.n+'" fill="none" stroke-width="5.5">'+[...colors].map(([color,d])=>'<path d="'+d+'" stroke="'+color+'"/>').join('')+(above?'<path data-above-offer="1" transform="translate(0,-3)" stroke-width="2" d="'+above+'" stroke="'+rateAbove+'"/>':'')+'</g>';
 }
 function ratePlot(box,c,a,b){
  const W=Math.floor(box.getBoundingClientRect().width);
@@ -475,7 +491,7 @@ function card(c){
  line+='<div hidden class="rxBar" id="rxTotals-'+c.n+'">'+rxLegend(c)+'</div>';
  line+='<div class="metrics"><span>First IP <b>'+(c.ip==null?'None':sec(c.ip)+' · '+N(c.ipEl)+'°')+'</b></span><span>Two-way traffic <b>'+total+'</b></span><span>Mean UL / DL <b>'+N(c.UL?.mean)+' / '+N(c.DL?.mean)+' kbit/s</b></span>'+action+'</div>';
  line+='<div class="trace" id="chart-'+c.n+'" tabindex="0" role="group" aria-label="Position and traffic for Case '+c.n+'. Use arrow keys to inspect."></div>';
- line+='<div class="tray"><span class="chartlabel">Receiver rates <span class="muted">· 10 s windows, kbit/s</span></span>'+caseRateLegend(c)+'</div>';
+ line+='<div class="tray"><span class="chartlabel">Receiver rates <span class="muted">· measured per interval, typically 1 s</span></span>'+caseRateLegend(c)+'</div>';
  if(c.pairGroup){
   const u=c.pairGroup[1];
   line+='<div class="rxName rxDivider">N310 ↔ N310 / x86 · comparison</div><div class="rxBar">'+rxLegend(u)+'</div><div class="trace" id="peer-'+c.n+'" tabindex="0" role="group" aria-label="N310 UE comparison"></div><p class="fine">First IP '+sec(u.ip)+' · Two-way traffic '+sec(u.total)+' · '+(u.outcome||'Comparison')+'</p>';
@@ -574,17 +590,15 @@ function chart(box,c=null){
   })
  }else{
   for(const [l0,u0,k] of c.parts){
-   const l=Math.max(a,l0),u=Math.min(b,u0);if(u<=l)continue;
+   const l=Math.max(a,l0),u=Math.min(b,u0);if(u<=l||k==='both')continue;
    h+='<path d="'+buildPath(l,u)+'" stroke="'+col[k]+'" stroke-width="'+(k==='skip'?2:4.7)+'" '+(k==='skip'?'stroke-dasharray="5 5" ':'')+'fill="none" stroke-linejoin="round"/>';
   }
+  h+=rateCurve(c,a,b,x,t=>y(value(t,idx)));
   for(const [j,key] of ['UL','DL'].entries()){
    const y0=baseY+j*gap;h+=label(left-7,y0+9,key,'end','strong');
    let l=Math.max(a,c.first),u=Math.min(b,c.end);
    if(u>l)h+=rect(x(l),y0,x(u)-x(l),strip,'#e4e9ec');
-   for(const w of c.windows){
-    const ll=Math.max(a,w[0]),uu=Math.min(b,w[1]);if(uu<=ll)continue;
-    const ww=x(uu)-x(ll);h+=rect(x(ll),y0,Math.max(.01,ww-Math.min(.8,.09*ww)),strip,caseRateColor(c,w[j+2]),usesOfferedColor(c)?'data-receiver-rate="'+key+'"':'');
-   }
+   h+=serviceBand(c,key,x,y0,strip,a,b);
   }
   for(const t of [c.first,c.end])if(t>a&&t<b){
    const fault=c.end===t&&c.planned-c.end>.001;
@@ -631,13 +645,14 @@ function inspectOne(box,time){
  let s='<b>'+flightInfo(time)+'</b><span>'+N(value(time,3),2)+' dB DL free-space loss</span>';
  for(const item of c?[c]:full){
   let k=status(item,time),str=keyNames[k];
-  if(!c&&k==='both'){
+  if(k==='both'){
     const rate=rateAt(item,'sum',time);
     str=fmtRate(rate)+(rate==null?'':' · '+N(rate/(2*offeredBytes(item))*100,0)+'% of offered');
    }
    if(k==='one'||k==='unc')str='UL '+direction(item.UL,time)+' · DL '+direction(item.DL,time);
   s+='<div><em>Case '+item.n+'</em> &nbsp;'+str+'</div>';
   if(c&&k!=='skip'){
+   s+='<div>'+readRate(item,time)+'</div>';
    const w=item.windows.find(w=>w[0]<=time&&time<w[1]);
    if(w)s+='<div>'+w[0]+'–'+w[1]+' s &nbsp; UL / DL '+pair(w.slice(2))+' kbit/s</div>';
    else s+='<div>No complete 10 s window here</div>';
@@ -810,8 +825,10 @@ function drawFocus(){
  if(short&&c.end<finish)svg+=curve(c.end,finish,'#96a6b0',2,'6 5');
  for(const [a,b] of c.both){
   let aa=Math.max(a,start),bb=Math.min(b,finish);if(bb<=aa)continue;
-  svg+='<path d="'+path(aa,bb)+' L'+X(bb)+','+bot+' L'+X(aa)+','+bot+' Z" fill="#e1f4ec" fill-opacity="0.88"/>'+curve(aa,bb,'#007963',5);
+  svg+='<path d="'+path(aa,bb)+' L'+X(bb)+','+bot+' L'+X(aa)+','+bot+' Z" fill="#e1f4ec" fill-opacity="0.88"/>';
  }
+ svg+=rateCurve(c,start,finish,X,t=>Y(value(t)));
+ for(const [a,b,k] of c.parts)if(k==='zero'&&Math.min(b,finish)>Math.max(a,start))svg+=curve(Math.max(a,start),Math.min(b,finish),col.zero,4);
  if(!close){
   svg+=line(X(g.peak),up-10,X(g.peak),bot,'#7354a4','4 4')+label(X(g.peak),16,small?'Peak 346.9 s':'Peak   82.1°  ·  346.9 s','middle','#694a9c',true);
   if(!small){
@@ -849,6 +866,7 @@ function drawFocus(){
   else if(cursor<c.ip)a.push('Waiting for IP');
   else if(!at)a.push('No complete rate window');
   else {
+   a.push(readRate(c,cursor));
    const alt=timeTest?.dl[at[0]];
    const dl=at[3]==null&&alt?'estimated DL <b>'+span(alt.map(v=>v.toFixed(1)))+' kbit/s</b>':'DL <b>'+inspectRate(at[3])+'</b>';
    a.push(at[0]+'–'+at[1]+' s','UL <b>'+inspectRate(at[2])+'</b>',dl);
