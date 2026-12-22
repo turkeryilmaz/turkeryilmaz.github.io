@@ -78,10 +78,25 @@ a{color:#006753;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{
 .trace[data-pinned] .vline{border-left:2px solid #006c60}
 .trace[data-pinned] .tip:before{content:'Pinned  ·  Esc to release';color:#92e5dd;display:block;font-weight:600}
 .trace .tip{max-width:min(385px,93%);font-variant-numeric:tabular-nums}
+</style><style>.trace[data-pinned] .tip{position:static!important;display:block;width:100%;max-width:none;box-sizing:border-box;margin:7px 0 0;padding:9px 14px;cursor:text;pointer-events:auto;user-select:text;line-height:1.55;border-left:4px solid #45c2b9;box-shadow:none;background:#102e41;overflow-wrap:anywhere;white-space:normal}
+.trace[data-pinned] .tip b{display:inline}
+.trace[data-pinned] .tip b::after{content:"  ";white-space:pre}
+.trace[data-pinned] .tip br{display:none}
+.trace[data-pinned] .tip em{display:inline-block;margin:0 6px}
+.trace[data-pinned] .tip::before{content:"PINNED";font-size:10px;font-weight:700;letter-spacing:.07em;color:#9be2d9;margin-right:10px}
+.loss-ranges{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:#425b6b;font-variant-numeric:tabular-nums;line-height:1.35;padding:5px 0 2px}
+.loss-ranges .range-title{font-weight:600;margin-right:4px}
+.loss-ranges button{display:inline-flex;align-items:center;gap:6px;color:var(--ink-range);background:white;border:1px solid #becdd6;border-radius:6px;min-height:30px;font:inherit;font-weight:600;padding:5px 9px;white-space:nowrap;cursor:pointer}
+.loss-ranges button::before{content:"";width:16px;border-top:2px dashed currentColor}
+.loss-ranges button[data-kind=min]::before{border-top-style:dotted}
+.loss-ranges button[aria-pressed=true]{color:white;background:var(--ink-range);border-color:var(--ink-range)}
+.loss-ranges button:hover{box-shadow:0 0 0 1px var(--ink-range)}
+.loss-ranges button:disabled{opacity:.55;cursor:default}
+@media print{.loss-ranges button[aria-pressed=true]{display:inline-flex!important;color:var(--ink-range);background:white}}
 </style></head>
 <body><main id="top">
 <header class="new-head">
-<div class="mast"><span>Quaresma &nbsp; / &nbsp; NTN-CDL-B &nbsp; / &nbsp; STARLINK-4254</span><span style="text-transform:none">Luxembourg &nbsp; · &nbsp; <time datetime="2026-12-22T14:45+01:00" title="Updated in Luxembourg">12–22 December 2026 14:45</time></span></div><h1>Two-way service across the satellite pass</h1>
+<div class="mast"><span>Quaresma &nbsp; / &nbsp; NTN-CDL-B &nbsp; / &nbsp; STARLINK-4254</span><span style="text-transform:none">Luxembourg &nbsp; · &nbsp; <time datetime="2026-12-22T14:56+01:00" title="Updated in Luxembourg">12–22 December 2026 14:56</time></span></div><h1>Two-way service across the satellite pass</h1>
 <p class="lead"><b>Case 188 · 200 kbit/s each way · Below 60% and 300 s.</b> 10.28% two-way coverage. All 11 tested clock alignments give 50 s at ≥90% each way. The original calculation stopped at the first scheduling interruption and counted 10 s (290–300 s). A separate check confirmed another 40 s after recovery in the same session (320–360 s). <b>4.3380 MB received.</b></p>
 <nav class="quick"><a href="#case-188">Case 188 ↓</a><a href="#case-187">Case 187 ↓</a><a href="#case-186">Case 186 ↓</a><a href="#case-185">Case 185 ↓</a></nav>
 <p class="subtitle bottomnote">gNB1 · N310 / Intel i9 &nbsp; &nbsp; nrUE · B205mini / Raspberry Pi CM5 &nbsp; &nbsp; n28 · 5 MHz &nbsp; &nbsp; 7.68 MS/s · NTN-CDL-B</p></header>
@@ -671,8 +686,62 @@ function radioTip(box,t){
 }
 
 
+const lossRangeCache=new WeakMap();
+function fullLossRange(loss){
+ if(lossRangeCache.has(loss))return lossRangeCache.get(loss);
+ const rows=[];
+ for(const [side,k,color] of [['UL',2,'#115e9b'],['DL',1,'#a7470b']]){
+  const [lo,hi]=loss.visible[k-1];
+  let min=Infinity,max=-Infinity;
+  for(const p of loss.samples){
+   if(!Number.isFinite(p[k])||p[0]>=hi||p[0]+loss.step<=lo)continue;
+   min=Math.min(min,p[k]);max=Math.max(max,p[k]);
+  }
+  for(const [kind,value] of [['min',min],['max',max]])rows.push({side,kind,value,color,id:side+'-'+kind});
+ }
+ lossRangeCache.set(loss,rows);return rows;
+}
+function lossRanges(box){
+ const d=box.drawing;
+ if(!box.lossRangeBar&&d?.lossView){
+  const bar=document.createElement('div');
+  bar.className='loss-ranges';bar.setAttribute('role','group');
+  bar.setAttribute('aria-label','Full-pass modeled loss reference lines');
+  box.before(bar);box.lossRangeBar=bar;box.lossMarks=new Set();
+ }
+ const bar=box.lossRangeBar;
+ if(!bar)return;
+ bar.hidden=!d?.lossView;
+ if(bar.hidden)return;
+ const svg=box.querySelector('svg');
+ const group=document.createElementNS(svg.namespaceURI,'g');
+ group.setAttribute('pointer-events','none');group.setAttribute('data-extrema','');
+ svg.insertBefore(group,svg.querySelector('[data-crosshair]')||null);
+ const title=document.createElement('span');
+ title.className='range-title';title.textContent='Full pass · reference lines';
+ bar.replaceChildren(title);
+ for(const {side,kind,id,value,color} of fullLossRange(d.loss)){
+  const b=document.createElement('button');b.type='button';b.dataset.range=id;b.dataset.kind=kind;
+  b.style.setProperty('--ink-range',color);b.disabled=!Number.isFinite(value);
+  b.textContent=side+' '+kind+'  '+(b.disabled?'—':value.toFixed(2)+' dB');
+  b.title='Toggle '+side+' '+(kind==='min'?'minimum':'maximum')+' modeled path loss over the full visible pass';
+  b.setAttribute('aria-controls',box.id);bar.append(b);
+  const mark=document.createElementNS(svg.namespaceURI,'line');
+  const paint=()=>{
+   const active=!b.disabled&&box.lossMarks.has(id);
+   b.setAttribute('aria-pressed',String(active));mark.remove();
+   if(!active)return;
+   const y=d.bottom-(value-d.ymin)/(d.ymax-d.ymin)*(d.bottom-d.top);
+   for(const [k,v] of Object.entries({'data-reference':id,x1:d.left,x2:d.left+d.sw,y1:y,y2:y,stroke:color,'stroke-width':1.55,'stroke-linecap':'round','stroke-dasharray':kind==='min'?'1 4':'8 5','stroke-dashoffset':side==='DL'?2:0,'vector-effect':'non-scaling-stroke'}))mark.setAttribute(k,String(v));
+   group.append(mark);
+  };
+  b.addEventListener('click',()=>{if(box.lossMarks.has(id))box.lossMarks.delete(id);else box.lossMarks.add(id);paint()});
+  paint();
+ }
+}
 function chart(box,c=null){
  drawPass(box,c);
+ lossRanges(box);
  const t=box.pinnedTime,d=box.drawing;
  if(t==null||!d)return;
  if(t<d.a||t>d.b){unpinTime(box);return}
@@ -879,7 +948,7 @@ for(const box of $$('.trace')){
    const {left,sw,a,b}=box.drawing;inspect(box,a+(ev.clientX-box.getBoundingClientRect().left-left)*(b-a)/sw);
  });
  box.addEventListener('pointerdown',ev=>{
-  if(!box.drawing||ev.button!==0)return;
+  if(!box.drawing||ev.button!==0||ev.target.closest('.tip'))return;
   if(box.pinnedTime!=null){unpinTime(box);return}
   const {left,sw,a,b}=box.drawing;
   pinTime(box,a+(ev.clientX-box.getBoundingClientRect().left-left)*(b-a)/sw);
