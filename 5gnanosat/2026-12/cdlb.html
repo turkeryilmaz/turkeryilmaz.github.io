@@ -89,7 +89,7 @@ a{color:#006753;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{
 .trace:not([data-pinned]) .tip br{display:none}
 .trace:not([data-pinned]) .tip em{display:inline-block;margin:0 6px}
 .trace:not([data-pinned]) .tip::before{content:"LIVE";color:#9be2d9;font-weight:700;letter-spacing:.07em;margin-right:10px;font-size:10px}
-.trace[data-pinned] .tip::before{content:"PINNED";font-size:10px;font-weight:700;letter-spacing:.07em;color:#9be2d9;margin-right:10px}
+.trace[data-pinned] .tip::before{content:"PINNED (Esc to resume)";font-size:10px;font-weight:700;letter-spacing:.07em;color:#9be2d9;margin-right:10px}
 .loss-ranges{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:#425b6b;font-variant-numeric:tabular-nums;line-height:1.35;padding:5px 0 2px}
 .loss-ranges .range-title{font-weight:600;margin-right:4px}
 .loss-ranges button{display:inline-flex;align-items:center;gap:6px;color:var(--ink-range);background:white;border:1px solid #becdd6;border-radius:6px;min-height:30px;font:inherit;font-weight:600;padding:5px 9px;white-space:nowrap;cursor:pointer}
@@ -99,10 +99,20 @@ a{color:#006753;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{
 .loss-ranges button:hover{box-shadow:0 0 0 1px var(--ink-range)}
 .loss-ranges button:disabled{opacity:.55;cursor:default}
 @media print{.loss-ranges button[aria-pressed=true]{display:inline-flex!important;color:var(--ink-range);background:white}}
+.signal-guide{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12px;color:#294959;padding:6px 0;font-weight:600;font-variant-numeric:tabular-nums}
+.signal-guide button,.signal-guide input{color:inherit;background:#fff;border:1px solid #b5c6cf;border-radius:6px;font:inherit;line-height:1.3;padding:6px 8px;min-height:31px;box-sizing:border-box}
+.signal-guide input{width:103px;padding:5px 6px}
+.signal-guide label{margin-left:7px;white-space:nowrap}
+.signal-guide button{cursor:pointer;background:#f2f7fa}
+.signal-guide button:hover:enabled{background:#dcebf0}
+.signal-guide button:disabled{opacity:.54;cursor:default}
+.signal-guide button[data-guide$="-set"]{background:#153e50;color:white}
+.signal-guide button[data-guide$="-set"]:hover{background:#22576d}
+@media print{.signal-guide{display:none!important}}
 </style></head>
 <body><main id="top">
 <header class="new-head">
-<div class="mast"><span>Quaresma &nbsp; / &nbsp; NTN-CDL-B &nbsp; / &nbsp; STARLINK-4254</span><span style="text-transform:none">Luxembourg &nbsp; · &nbsp; <time datetime="2026-12-22T15:06+01:00" title="Updated in Luxembourg">12–22 December 2026 15:06</time></span></div><h1>Two-way service across the satellite pass</h1>
+<div class="mast"><span>Quaresma &nbsp; / &nbsp; NTN-CDL-B &nbsp; / &nbsp; STARLINK-4254</span><span style="text-transform:none">Luxembourg &nbsp; · &nbsp; <time datetime="2026-12-22T15:10+01:00" title="Updated in Luxembourg">12–22 December 2026 15:10</time></span></div><h1>Two-way service across the satellite pass</h1>
 <p class="lead"><b>Case 188 · 200 kbit/s each way · Below 60% and 300 s.</b> 10.28% two-way coverage. All 11 tested clock alignments give 50 s at ≥90% each way. The original calculation stopped at the first scheduling interruption and counted 10 s (290–300 s). A separate check confirmed another 40 s after recovery in the same session (320–360 s). <b>4.3380 MB received.</b></p>
 <nav class="quick"><a href="#case-188">Case 188 ↓</a><a href="#case-187">Case 187 ↓</a><a href="#case-186">Case 186 ↓</a><a href="#case-185">Case 185 ↓</a></nav>
 <p class="subtitle bottomnote">gNB1 · N310 / Intel i9 &nbsp; &nbsp; nrUE · B205mini / Raspberry Pi CM5 &nbsp; &nbsp; n28 · 5 MHz &nbsp; &nbsp; 7.68 MS/s · NTN-CDL-B</p></header>
@@ -246,7 +256,7 @@ function lossBounds(loss){
 }
 function lossTools(c){
  return '<label>Guide <select data-loss-side aria-label="Path loss reference direction"><option value="1">DL</option><option value="2">UL</option></select></label>'+
- (c&&c.stop!=null?'<button type="button" data-loss-stop>At stop · '+sec(c.stop)+'</button>':'')+lossKey;
+ lossKey;
 }
 function lossCrossings(loss,k,level,rising,peak){
  const [lo,hi]=loss.visible[k-1],hits=[];
@@ -673,7 +683,7 @@ function powerPlot(box,c,a,b){
  }
  if(!points.some(q=>q[0]>=a&&q[0]<=b))h+=label(left+sw/2,125,'No connected-mode radio measurements in this interval','middle','strong'); for(const [k,yy] of [['UL',265],['DL',283]])h+=label(left-8,yy+10,k,'end','strong')+serviceBand(c,k,x,yy,12,a,b);
  box.innerHTML=h+'</svg><div class="vline" hidden></div><div class="tip" hidden></div>';
- box.drawing={a,b,left,right,W,sw,top,last,c,power:true};
+ box.drawing={a,b,left,right,W,sw,top,last,c,power:true,axes,bottom};
  box.setAttribute('aria-description','Power and signal quality. Use the arrow keys to inspect radio reports and delivery at the cursor.');
 }
 function radioTip(box,t){
@@ -745,21 +755,95 @@ function lossRanges(box){
   paint();
  }
 }
+function guidePanel(box){
+ const d=box.drawing;
+ if(!box.guideBar&&(d?.lossView||d?.power)){
+  box.guideBar=document.createElement('div');
+  box.guideBar.className='signal-guide';
+  box.guideBar.setAttribute('role','group');
+  box.guideBar.setAttribute('aria-label','Event, time and signal references');
+  box.before(box.guideBar);
+  box.guideLevels=new Map();
+ }
+ const bar=box.guideBar;
+ if(!bar)return;
+ bar.hidden=!d?.lossView&&!d?.power;
+ if(bar.hidden)return;
+ bar.replaceChildren();
+ const item=d.c??index.get(d.lossCase);
+ const svg=box.querySelector('svg');
+ const group=document.createElementNS(svg.namespaceURI,'g');
+ group.setAttribute('pointer-events','none');
+ svg.insertBefore(group,svg.querySelector('[data-crosshair]')||null);
+ function button(label,key,fn){
+  const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.guide=key;
+  b.setAttribute('aria-controls',box.id);b.onclick=fn;bar.append(b);return b;
+ }
+ function timed(t){
+  box.focus({preventScroll:true});pinTime(box,t);
+ }
+ for(const [text,key,t] of [['At IP','ip',item?.ip],['At stop','stop',item?.stop]]){
+  const b=button(text+' · '+(Number.isFinite(t)?sec(t):'—'),key,()=>timed(t));
+  b.disabled=!Number.isFinite(t)||t<d.a||t>d.b;
+  b.title=!Number.isFinite(t)?'No recorded event':b.disabled?'Outside this time range':text+' at '+sec(t);
+  if(key==='stop')b.setAttribute('data-loss-stop','');
+  else b.setAttribute('data-loss-ip','');
+ }
+ function input(text,key,lo,hi,value,apply){
+  const label=document.createElement('label'),q=document.createElement('input');
+  q.type='number';q.required=true;q.step='any';q.min=lo;q.max=hi;q.dataset.guide=key;
+  q.placeholder=fmt(lo,2)+'…'+fmt(hi,2);q.title=text+' from '+lo+' to '+hi;
+  if(Number.isFinite(value))q.value=String(+value.toFixed(6));
+  label.append(text+' ',q);bar.append(label);
+  const submit=()=>{if(q.reportValidity())apply(q.valueAsNumber)};
+  q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();submit()}};
+  button(key==='time'?'Pin time':'Set',key+'-set',submit);
+  return q;
+ }
+ const t=input('Pass time (s)','time',d.a,d.b,box.pinnedTime,timed);
+ box.syncTime=()=>{t.value=box.pinnedTime==null?'':String(+box.pinnedTime.toFixed(6))};
+ button('Unpin','release',()=>unpinTime(box));
+ const axes=d.lossView?[['loss','Loss (dB)',d.ymin,d.ymax,'#872579']]:
+  [['rsrp','SS-RSRP (dBm)',...d.axes[0].slice(0,2),'#872579'],['quality','SINR / SNR (dB)',...d.axes[1].slice(0,2),'#2465a2']];
+ for(const [key,text,lo,hi,ink]of axes){
+  const q=input(text,key,lo,hi,box.guideLevels.get(key),v=>{box.guideLevels.set(key,v);paint()});
+  const clear=button('Clear',key+'-clear',()=>{box.guideLevels.delete(key);q.value='';paint()});
+  clear.setAttribute('aria-label','Clear '+text+' reference');
+  const stroke=document.createElementNS(svg.namespaceURI,'line');
+  function paint(){
+   const v=box.guideLevels.get(key);stroke.remove();clear.disabled=v==null;
+   if(v==null||v<lo||v>hi)return;
+   const y=d.bottom-(v-lo)/(hi-lo)*(d.bottom-d.top);
+   for(const [k,val]of Object.entries({'data-level':key,x1:d.left,x2:d.left+d.sw,y1:y,y2:y,stroke:ink,'stroke-width':2,'stroke-dasharray':key==='quality'?'2 3':'11 3 2 3'}))stroke.setAttribute(k,val);
+   group.append(stroke);
+  }
+  q.style.borderBottom='3px solid '+ink;paint();
+ }
+}
+document.addEventListener('keydown',ev=>{
+ if(ev.key!=='Escape'||ev.defaultPrevented)return;
+ const pinned=Array.from(document.querySelectorAll('.trace[data-pinned]'));
+ const box=pinned.find(el=>el.guideBar?.contains(ev.target)||el.lossRangeBar?.contains(ev.target)||el.contains(ev.target))||
+  pinned.find(el=>el.closest('article')?.contains(ev.target))||
+  pinned.filter(el=>el.getBoundingClientRect().top<innerHeight&&el.getBoundingClientRect().bottom>0).at(-1);
+ if(box){ev.preventDefault();unpinTime(box)}
+});
 function chart(box,c=null){
  drawPass(box,c);
  lossRanges(box);
+ guidePanel(box);
  const t=box.pinnedTime,d=box.drawing;
  if(t==null||!d)return;
  if(t<d.a||t>d.b){unpinTime(box);return}
  inspectOne(box,t);
 }
 function unpinTime(box){
- delete box.pinnedTime;delete box.dataset.pinned;clearTip(box);
+ delete box.pinnedTime;delete box.dataset.pinned;clearTip(box);box.syncTime?.();
 }
 function pinTime(box,t){
  inspect(box,t);
  box.pinnedTime=box.point;
- box.dataset.pinned='true';
+ box.dataset.pinned='true';box.syncTime?.();
 }
 function drawPass(box,c=null){
  const lossView=(c?modeByCase.get(c.n):modeRX($('#rxOverview')))===4;
