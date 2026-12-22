@@ -83,6 +83,12 @@ a{color:#006753;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{
 .trace[data-pinned] .tip b::after{content:"  ";white-space:pre}
 .trace[data-pinned] .tip br{display:none}
 .trace[data-pinned] .tip em{display:inline-block;margin:0 6px}
+.trace:not([data-pinned]) .tip{position:static!important;display:block;width:100%;max-width:none;box-sizing:border-box;margin:7px 0 0;padding:9px 14px;cursor:crosshair;pointer-events:none;user-select:text;line-height:1.55;border-left:4px solid #45c2b9;box-shadow:none;background:#102e41;overflow-wrap:anywhere;white-space:normal}
+.trace:not([data-pinned]) .tip b{display:inline}
+.trace:not([data-pinned]) .tip b::after{content:"  ";white-space:pre}
+.trace:not([data-pinned]) .tip br{display:none}
+.trace:not([data-pinned]) .tip em{display:inline-block;margin:0 6px}
+.trace:not([data-pinned]) .tip::before{content:"LIVE";color:#9be2d9;font-weight:700;letter-spacing:.07em;margin-right:10px;font-size:10px}
 .trace[data-pinned] .tip::before{content:"PINNED";font-size:10px;font-weight:700;letter-spacing:.07em;color:#9be2d9;margin-right:10px}
 .loss-ranges{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:#425b6b;font-variant-numeric:tabular-nums;line-height:1.35;padding:5px 0 2px}
 .loss-ranges .range-title{font-weight:600;margin-right:4px}
@@ -96,7 +102,7 @@ a{color:#006753;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{
 </style></head>
 <body><main id="top">
 <header class="new-head">
-<div class="mast"><span>Quaresma &nbsp; / &nbsp; NTN-CDL-C &nbsp; / &nbsp; STARLINK-4254</span><span style="text-transform:none">Luxembourg &nbsp; · &nbsp; <time datetime="2026-12-22T14:56+01:00" title="Updated in Luxembourg">12–22 December 2026 14:56</time></span></div><h1>Two-way service across the satellite pass</h1>
+<div class="mast"><span>Quaresma &nbsp; / &nbsp; NTN-CDL-C &nbsp; / &nbsp; STARLINK-4254</span><span style="text-transform:none">Luxembourg &nbsp; · &nbsp; <time datetime="2026-12-22T15:06+01:00" title="Updated in Luxembourg">12–22 December 2026 15:06</time></span></div><h1>Two-way service across the satellite pass</h1>
 <p class="lead"><b>Conducted RF emulation · 1,000 kbit/s confirmed each way.</b> At 1,200 kbit/s the current streak is 0/2. Case 183 · <b>117.0420 MB received</b> at 1,200 kbit/s offered each way. <b>Below 300 s.</b> 79.88% coverage · 150 s cumulative at ≥90% each way · 120 s longest uninterrupted run.</p>
 <nav class="quick"><a href="#case-183">Case 183 ↓</a><a href="#case-182">Case 182 ↓</a><a href="#case-181">Case 181 ↓</a><a href="#case-180">Case 180 ↓</a><a href="#case-179">Case 179 ↓</a><a href="#case-178">Case 178 ↓</a><a href="#case-177">Case 177 ↓</a><a href="#case-176">Case 176 ↓</a><a href="#case-175">Case 175 ↓</a><a href="#case-174">Case 174 ↓</a><a href="#case-173">Case 173 ↓</a><a href="#case-172">Case 172 ↓</a><a href="#case-171">Case 171 ↓</a><a href="#case-170">Case 170 ↓</a><a href="#case-169">Case 169 ↓</a><a href="#case-168">Case 168 ↓</a><a href="#case-167">Case 167 ↓</a><a href="#case-166">Case 166 ↓</a><a href="#case-165">Case 165 ↓</a><a href="#case-164">Case 164 ↓</a><a href="#case-163">Case 163 ↓</a><a href="#case-162">Case 162 ↓</a><a href="#case-161">Case 161 ↓</a><a href="#case-160">Case 160 ↓</a><a href="#case-159">Case 159 ↓</a><a href="#case-158">Case 158 ↓</a><a href="#case-157">Case 157 ↓</a><a href="#case-156">Case 156 ↓</a><a href="#case-155">Case 155 ↓</a><a href="#case-154">Case 154 ↓</a><a href="#case-153">Case 153 ↓</a><a href="#case-152">Case 152 ↓</a><a href="#case-151">Case 151 ↓</a><a href="#case-150">Case 150 ↓</a><a href="#case-149">Case 149 ↓</a><a href="#case-148">Case 148 ↓</a><a href="#case-147">Case 147 ↓</a><a href="#case-146">Case 146 ↓</a><a href="#case-145">Case 145 ↓</a><a href="#case-144">Case 144 ↓</a><a href="#case-143">Case 143 ↓</a><a href="#case-142">Case 142 ↓</a><a href="#case-141">Case 141 ↓</a><a href="#case-140">Case 140 ↓</a><a href="#case-139">Case 139 ↓</a><a href="#overview">Orbit ↓</a><a href="#qualification">Rate and coverage ↓</a><a href="#method">Method ↓</a></nav>
 <p class="subtitle bottomnote">gNB1 · N310 / Intel i9 &nbsp; &nbsp; nrUE · B205mini / Raspberry Pi CM5 &nbsp; &nbsp; n28 · 5 MHz &nbsp; &nbsp; 7.68 MS/s · NTN-CDL-C</p></header>
