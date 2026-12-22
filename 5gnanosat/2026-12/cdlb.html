@@ -83,6 +83,12 @@ a{color:#006753;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{
 .trace[data-pinned] .tip b::after{content:"  ";white-space:pre}
 .trace[data-pinned] .tip br{display:none}
 .trace[data-pinned] .tip em{display:inline-block;margin:0 6px}
+.trace:not([data-pinned]) .tip{position:static!important;display:block;width:100%;max-width:none;box-sizing:border-box;margin:7px 0 0;padding:9px 14px;cursor:crosshair;pointer-events:none;user-select:text;line-height:1.55;border-left:4px solid #45c2b9;box-shadow:none;background:#102e41;overflow-wrap:anywhere;white-space:normal}
+.trace:not([data-pinned]) .tip b{display:inline}
+.trace:not([data-pinned]) .tip b::after{content:"  ";white-space:pre}
+.trace:not([data-pinned]) .tip br{display:none}
+.trace:not([data-pinned]) .tip em{display:inline-block;margin:0 6px}
+.trace:not([data-pinned]) .tip::before{content:"LIVE";color:#9be2d9;font-weight:700;letter-spacing:.07em;margin-right:10px;font-size:10px}
 .trace[data-pinned] .tip::before{content:"PINNED";font-size:10px;font-weight:700;letter-spacing:.07em;color:#9be2d9;margin-right:10px}
 .loss-ranges{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:#425b6b;font-variant-numeric:tabular-nums;line-height:1.35;padding:5px 0 2px}
 .loss-ranges .range-title{font-weight:600;margin-right:4px}
@@ -96,7 +102,7 @@ a{color:#006753;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{
 </style></head>
 <body><main id="top">
 <header class="new-head">
-<div class="mast"><span>Quaresma &nbsp; / &nbsp; NTN-CDL-B &nbsp; / &nbsp; STARLINK-4254</span><span style="text-transform:none">Luxembourg &nbsp; · &nbsp; <time datetime="2026-12-22T14:56+01:00" title="Updated in Luxembourg">12–22 December 2026 14:56</time></span></div><h1>Two-way service across the satellite pass</h1>
+<div class="mast"><span>Quaresma &nbsp; / &nbsp; NTN-CDL-B &nbsp; / &nbsp; STARLINK-4254</span><span style="text-transform:none">Luxembourg &nbsp; · &nbsp; <time datetime="2026-12-22T15:06+01:00" title="Updated in Luxembourg">12–22 December 2026 15:06</time></span></div><h1>Two-way service across the satellite pass</h1>
 <p class="lead"><b>Case 188 · 200 kbit/s each way · Below 60% and 300 s.</b> 10.28% two-way coverage. All 11 tested clock alignments give 50 s at ≥90% each way. The original calculation stopped at the first scheduling interruption and counted 10 s (290–300 s). A separate check confirmed another 40 s after recovery in the same session (320–360 s). <b>4.3380 MB received.</b></p>
 <nav class="quick"><a href="#case-188">Case 188 ↓</a><a href="#case-187">Case 187 ↓</a><a href="#case-186">Case 186 ↓</a><a href="#case-185">Case 185 ↓</a></nav>
 <p class="subtitle bottomnote">gNB1 · N310 / Intel i9 &nbsp; &nbsp; nrUE · B205mini / Raspberry Pi CM5 &nbsp; &nbsp; n28 · 5 MHz &nbsp; &nbsp; 7.68 MS/s · NTN-CDL-B</p></header>
