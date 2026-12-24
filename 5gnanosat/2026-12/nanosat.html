@@ -257,13 +257,20 @@ a{color:#006753;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{
 </style></head>
 <body><main id="top">
 <header class="new-head">
-<div class="mast"><span>Quaresma &nbsp; / &nbsp; 5G Nanosatellite &nbsp; / &nbsp; NTN-CDL-C &nbsp; / &nbsp; STARLINK-4254</span><span style="text-transform:none">Luxembourg &nbsp; · &nbsp; <time datetime="2026-12-24T18:08+01:00" title="Updated in Luxembourg">24 December 2026 18:08</time></span></div>
+<div class="mast"><span>Quaresma &nbsp; / &nbsp; 5G Nanosatellite &nbsp; / &nbsp; NTN-CDL-C &nbsp; / &nbsp; STARLINK-4254</span><span style="text-transform:none">Luxembourg &nbsp; · &nbsp; <time datetime="2026-12-24T19:24+01:00" title="Updated in Luxembourg">24 December 2026 19:24</time></span></div>
 <h1>Two-way service across the satellite pass</h1>
+<section class="attempt" id="case-197" aria-label="Case 197 interrupted">
+<div class="attemptHead"><b>Case 197 · W52 FDD access retest</b><span>Interrupted · 242.01 s · Unscored</span></div>
+<p>The corrected UE completed random access, registered and established a data session. During re-establishment, the UE stopped at an uplink timing check. The emulator also recorded a receive timeout. Their causal relationship is unknown.</p>
+<details><summary>What reached the receivers?</summary><p>The base station detected 378 random-access preambles, all with delay readings of 35 or 36. The uplink receiver recorded about 547 KiB over 86.15 s. Its partial sequence count cannot establish total loss. None of six downlink receiver logs contained a measured interval. Ping returned 53 of 481 probes. Full-pass coverage and joint delivery are unavailable.</p></details>
+</section>
+<details><summary>Previous interruption · Case 196 · FDD slot check</summary>
 <section class="attempt" id="case-196" aria-label="Case 196 interrupted">
 <div class="attemptHead"><b>Case 196 · W52 lab control</b><span>Interrupted · Unscored</span></div>
 <p>The emulator stopped at <strong>1.875 s</strong>. The UE received SIB19 but rejected a valid FDD slot during random access. No IP session was established. Coverage and data rates are unavailable.</p>
 <details><summary>What stopped the run?</summary><p>The lab’s random access check rejected slot type 3. W52 uses 3 for FDD and 4 for mixed TDD. The controller logged the UE error about 0.45 s before the emulator processed its last block. The emulator’s receive guard also tripped. The logs do not establish why. Both transmit paths stopped safely.</p><p>The planned load was 1,200 kbit/s in each direction on the same Case 176 channel. The three completed runs below use W50. This attempt adds no rate windows to their comparison.</p></details>
 </section>
+</details>
 <p class="lead"><b>Last completed run · Case 195.</b> Both directions carried data for <b>78.31%</b> of the pass and met the rate target together for <b>190 of 300 s</b>.</p>
 <nav class="quick"><a href="#case-195">Case 195 ↓</a><a href="#case-181">Case 181 ↓</a><a href="#case-176">Case 176 ↓</a><a href="#orbit">Orbit ↓</a><a href="#observations">What changed at 420 s ↓</a><a href="#qualification">Rate and coverage ↓</a><a href="#method">Method ↓</a></nav>
 <p class="subtitle bottomnote">Conducted RF · One moving LEO gNB · N310 / Intel i9 &nbsp; &nbsp; Ground nrUE · B205mini / Raspberry Pi CM5 &nbsp; &nbsp; n28 FDD · 5 MHz · 25 PRBs · 15 kHz · 7.68 MS/s</p></header>
