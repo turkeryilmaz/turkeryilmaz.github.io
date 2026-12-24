@@ -48,7 +48,7 @@ a{color:#006753;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{
  .caseHead form .viewButtons{flex-basis:100%}
  #method code{overflow-wrap:anywhere}
 }
-</style><style>
+.attempt{border-inline-start:4px solid #98610c;background:#fff8e9;color:#432e12;padding:12px 18px;margin:12px 0 16px;line-height:1.45}.attemptHead{display:flex;align-items:center;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;font-size:17px}.attemptHead span{font-size:13px;font-weight:700;color:#754500}.attempt p{font-size:15px;margin:5px 0}.attempt details{font-size:14px;color:#51380f;padding:0;background:transparent;border:0;margin:6px 0 0}.attempt summary{cursor:pointer;font-size:14px;font-weight:bold;text-decoration:underline;text-underline-offset:3px}.attempt details p{max-width:95ch}</style><style>
 .rxBtn{border:1px solid #34716d;color:#07584f;background:#fff;font-weight:650;white-space:nowrap}
 .rxBtn[aria-pressed=true]{color:white;background:#066652;border-color:#066652}
 .rxBtn[aria-pressed=true]::before{content:'✓ '}
@@ -257,13 +257,18 @@ a{color:#006753;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{
 </style></head>
 <body><main id="top">
 <header class="new-head">
-<div class="mast"><span>Quaresma &nbsp; / &nbsp; 5G Nanosatellite &nbsp; / &nbsp; NTN-CDL-C &nbsp; / &nbsp; STARLINK-4254</span><span style="text-transform:none">Luxembourg &nbsp; · &nbsp; <time datetime="2026-12-24T17:18+01:00" title="Updated in Luxembourg">24 December 2026 17:18</time></span></div>
+<div class="mast"><span>Quaresma &nbsp; / &nbsp; 5G Nanosatellite &nbsp; / &nbsp; NTN-CDL-C &nbsp; / &nbsp; STARLINK-4254</span><span style="text-transform:none">Luxembourg &nbsp; · &nbsp; <time datetime="2026-12-24T17:57+01:00" title="Updated in Luxembourg">24 December 2026 17:57</time></span></div>
 <h1>Two-way service across the satellite pass</h1>
-<p class="lead"><b>Case 195 · W50 reference · 1,200 kbit/s each way.</b> Both receivers delivered data for <b>78.31%</b> of the pass. They met the rate target together for <b>190 of 300 s</b>. Delivery fell short by 110 s despite longer coverage than in Case 176.</p>
+<section class="attempt" id="case-196" aria-label="Case 196 interrupted">
+<div class="attemptHead"><b>Case 196 · W52 lab control</b><span>Interrupted · Unscored</span></div>
+<p>The emulator stopped at <strong>1.875 s</strong>. The UE received SIB19 but rejected a valid FDD slot during random access. No IP session was established. Coverage and data rates are unavailable.</p>
+<details><summary>What stopped the run?</summary><p>The retained lab code treated slot type 3 as a mixed slot. W52 uses 3 for FDD and 4 for mixed TDD. The UE aborted before completing access. The emulator also reported a receive transport fault. The records do not establish which failure occurred first. Both transmit paths stopped safely.</p><p>The planned load was 1,200 kbit/s in each direction on the same Case 176 channel. The three completed runs below use W50. This attempt adds no rate windows to their comparison.</p></details>
+</section>
+<p class="lead"><b>Last completed run · Case 195.</b> Both directions carried data for <b>78.31%</b> of the pass and met the rate target together for <b>190 of 300 s</b>.</p>
 <nav class="quick"><a href="#case-195">Case 195 ↓</a><a href="#case-181">Case 181 ↓</a><a href="#case-176">Case 176 ↓</a><a href="#orbit">Orbit ↓</a><a href="#observations">What changed at 420 s ↓</a><a href="#qualification">Rate and coverage ↓</a><a href="#method">Method ↓</a></nav>
 <p class="subtitle bottomnote">Conducted RF · One moving LEO gNB · N310 / Intel i9 &nbsp; &nbsp; Ground nrUE · B205mini / Raspberry Pi CM5 &nbsp; &nbsp; n28 FDD · 5 MHz · 25 PRBs · 15 kHz · 7.68 MS/s</p></header>
 <section id="recentResults" aria-label="Recent pass comparison">
-<div class="recentTop"><strong>Same channel, three hardware runs</strong><span>Targets · 60% two-way coverage and 300 s cumulative at ≥90% each way</span><button type="button" aria-controls="comparisonRows" aria-expanded="false" id="expandComparison" hidden>Show all</button></div>
+<div class="recentTop"><strong>Same channel, three completed runs</strong><span>Targets · 60% two-way coverage and 300 s cumulative at ≥90% each way</span><button type="button" aria-controls="comparisonRows" aria-expanded="false" id="expandComparison" hidden>Show all</button></div>
 <div class="comparisonScroll"><table aria-label="Pass decisions, newest first"><thead><tr><th>Case</th><th>kbit/s each</th><th>UL / DL (MB)</th><th>Coverage · Δ (pp)</th><th>Joint ≥90%</th><th>Longest run</th><th title="First 10 s window after the longest joint run">Next 10 s</th><th title="Replies in the longest qualifying run">Ping p95 · run</th><th title="All observed replies">Ping p95 · all</th><th>Result</th></tr></thead><tbody id="comparisonRows"></tbody></table></div>
 <div class="inspectorHint">Cases 176 and 181 are historical controls. All three use the same radio builds and channel realization. Δ is the margin above 60% in percentage points. Next 10 s identifies the first shortfall after the longest run. Ping covers that run and all replies separately.</div>
 </section>
