@@ -257,13 +257,32 @@ a{color:#006753;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{
 </style></head>
 <body><main id="top">
 <header class="new-head">
-<div class="mast"><span>Quaresma &nbsp; / &nbsp; 5G Nanosatellite &nbsp; / &nbsp; NTN-CDL-C &nbsp; / &nbsp; STARLINK-4254</span><span style="text-transform:none">Luxembourg &nbsp; · &nbsp; <time datetime="2026-12-27T20:09+01:00" title="Updated in Luxembourg">27 December 2026 20:09</time></span></div>
+<div class="mast"><span>Quaresma &nbsp; / &nbsp; 5G Nanosatellite &nbsp; / &nbsp; NTN-CDL-C &nbsp; / &nbsp; STARLINK-4254</span><span style="text-transform:none">Luxembourg &nbsp; · &nbsp; <time datetime="2026-12-27T20:28+01:00" title="Updated in Luxembourg">27 December 2026 20:28</time></span></div>
 <h1>Two-way service across the satellite pass</h1>
 <p class="lead">The same satellite pass was replayed on three OAI source revisions. <b>Case 176</b> met both targets. The later cases show how access, signal quality and two-way delivery changed. Cases 196 and 197 ended early.</p>
 <nav class="quick"><a href="#two-cell">Two-cell tests ↓</a><a href="#case-176">Case 176 ↓</a><a href="#case-181">Case 181 ↓</a><a href="#case-195">Case 195 ↓</a><a href="#case-196">Case 196 ↓</a><a href="#case-197">Case 197 ↓</a><a href="#case-198">Case 198 ↓</a><a href="#case-199">Case 199 ↓</a><a href="#case-200">Case 200 ↓</a><a href="#case-201">Case 201 ↓</a><a href="#case-202">Case 202 ↓</a><a href="#case-203">Case 203 ↓</a><a href="#case-204">Case 204 ↓</a><a href="#case-205">Case 205 ↓</a><a href="#case-206">Case 206 ↓</a><a href="#case-207">Case 207 ↓</a><a href="#case-208">Case 208 ↓</a><a href="#case-209">Case 209 ↓</a><a href="#case-210">Case 210 ↓</a><a href="#case-211">Case 211 ↓</a><a href="#case-212">Case 212 ↓</a><a href="#case-213">Case 213 ↓</a><a href="#case-214">Case 214 ↓</a><a href="#orbit">Orbit ↓</a><a href="#observations">Case 195 analysis ↓</a><a href="#qualification">Rate and coverage ↓</a><a href="#method">Method ↓</a></nav>
 <p class="subtitle bottomnote">Conducted RF · One moving LEO gNB · N310 / Intel i9 &nbsp; &nbsp; Ground nrUE · B205mini / Raspberry Pi CM5 &nbsp; &nbsp; n28 FDD · 5 MHz · 25 PRBs · 15 kHz · 7.68 MS/s</p></header>
 <section id="two-cell" aria-labelledby="two-head" style="background:white;border:1px solid #d6e0e5;border-radius:12px;padding:15px 20px;margin:0 0 16px">
 <div class="kicker">Two-cell handover · Conducted RF · 27 December 2026</div>
+<h2 style="font-size:1.28rem;margin:5px 0">The UE measured the second cell on all 170 searches in the comparison interval</h2>
+<p style="margin:.45em 0"><b>Two moving gNBs · Stationary ground UE · Conducted RF · Report-only test</b></p>
+<p style="margin:.45em 0">We replayed the same 60 s of the synthetic two-satellite crossing. The second gNB’s transmit gain was the only radio setting changed. Its readback rose from 20 to 30 dB. The relay measured a 9.48 dB increase in mean digital input power on that path over matched complete intervals from 22.07 to 55.89 s. The other two inputs changed by less than 0.01 dB. These are relative digital levels. Absolute RF power was unmeasured.</p>
+<div style="overflow-x:auto;margin:.5em 0"><table aria-label="Second gNB transmit gain comparison" style="min-width:530px;width:100%;text-align:left;line-height:1.65"><thead><tr><th>Observation</th><th>20 dB</th><th>30 dB</th></tr></thead><tbody>
+<tr><td>PCI 1 measurements, approximately 22–56 s</td><td>0 / 170</td><td>170 / 170</td></tr>
+<tr><td>Measurements when both assistance epochs were in range</td><td>0 / 127</td><td>123 / 123</td></tr>
+<tr><td>Serving gNB reports decoded, A2 / A3</td><td>4 / 0</td><td>4 / 0</td></tr>
+<tr><td>Access preambles detected / contention failures</td><td>1 / 0</td><td>12 / 10</td></tr>
+<tr><td>First SIB19 marker / data session observed after arming</td><td>0.50 / 1.50 s</td><td>0.50 / 6.50 s</td></tr>
+<tr><td>Estimated receiver bytes, UL / DL</td><td>4,179,600 / 7,394,400</td><td>3,378,000 / 5,306,400</td></tr>
+<tr><td>Mean receiver rate, UL / DL in Mbit/s</td><td>0.564 / 0.996</td><td>0.496 / 0.782</td></tr>
+<tr><td>Longest zero-byte intervals, UL / DL, including shutdown</td><td>1.30 / 1.40 s</td><td>1.45 / 1.30 s</td></tr>
+<tr><td>Ping replies / sent</td><td>124 / 296</td><td>80 / 271</td></tr>
+<tr><td>Longest ping reply gap / maximum RTT</td><td>1.69 / 32.94 s</td><td>1.43 / 35.97 s</td></tr>
+</tbody></table></div>
+<p style="margin:.45em 0">At 30 dB the median target SS-SINR in the comparison interval was 2.16 dB. On 47 searches at least one assistance epoch was ahead of the UE frame time. We kept these detections separate. The UE sent no A3 report and the serving gNB decoded none. There was no target selection or handover. This interval precedes the geometric crossing.</p>
+<p style="margin:.45em 0">Access took longer. The serving gNB ignored ten Msg3 messages with unrecognised temporary identities. The UE received two connection setups and obtained one data session. The logs show timer expiries near shutdown. The trial does not isolate a cause for the access delay or the lower throughput.</p>
+<p class="fine" style="margin:.45em 0">Both gNBs registered with the core. Each staged 665 serving updates and accepted 67 neighbour updates. All 460,800,000 samples per receiver completed, with no reported transport or digital guard fault. Peak output magnitudes were approximately 54, 26 and 45 digital units. The three modems stopped cleanly and temporary paths were restored. Offered traffic was 1.2 Mbit/s each way. Byte estimates assume 1,200-byte datagrams over separate 54.45 and 54.30 s receiver spans in the new run. Cross-host time alignment varied by about 0.10 s. This paired replay of one channel realization cannot establish full-pass service or a success rate across passes.</p>
+<hr style="border:0;border-top:1px solid #d6e0e5;margin:1.15em 0">
 <h2 style="font-size:1.28rem;margin:5px 0">Both gNBs completed the replay and the controller shut down cleanly</h2>
 <p style="margin:.45em 0"><b>Two moving gNBs · Stationary ground UE · 60 s of conducted RF · Report-only test</b></p>
 <p style="margin:.45em 0">The controller finished sending assistance before stopping the modems. Each gNB staged 665 serving updates and accepted 67 neighbour updates. Both registered with the core. All three modems stopped and the temporary path was restored. The previous final clock errors did not recur. This repeated the same synthetic crossing and the same channel draw, with 30 and 20 dB gNB transmit gain settings.</p>
