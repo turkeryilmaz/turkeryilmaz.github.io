@@ -257,7 +257,7 @@ a{color:#006753;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{
 </style></head>
 <body><main id="top">
 <header class="new-head">
-<div class="mast"><span>Quaresma &nbsp; / &nbsp; 5G Nanosatellite &nbsp; / &nbsp; NTN-CDL-C &nbsp; / &nbsp; STARLINK-4254</span><span style="text-transform:none">Luxembourg &nbsp; · &nbsp; <time datetime="2026-12-27T17:01+01:00" title="Updated in Luxembourg">27 December 2026 17:01</time></span></div>
+<div class="mast"><span>Quaresma &nbsp; / &nbsp; 5G Nanosatellite &nbsp; / &nbsp; NTN-CDL-C &nbsp; / &nbsp; STARLINK-4254</span><span style="text-transform:none">Luxembourg &nbsp; · &nbsp; <time datetime="2026-12-27T17:03+01:00" title="Updated in Luxembourg">27 December 2026 17:03</time></span></div>
 <h1>Two-way service across the satellite pass</h1>
 <p class="lead">The same satellite pass was replayed on three OAI source revisions. <b>Case 176</b> met both targets. The later cases show how access, signal quality and two-way delivery changed. Cases 196 and 197 ended early.</p>
 <nav class="quick"><a href="#two-cell">Two-cell tests ↓</a><a href="#case-176">Case 176 ↓</a><a href="#case-181">Case 181 ↓</a><a href="#case-195">Case 195 ↓</a><a href="#case-196">Case 196 ↓</a><a href="#case-197">Case 197 ↓</a><a href="#case-198">Case 198 ↓</a><a href="#case-199">Case 199 ↓</a><a href="#case-200">Case 200 ↓</a><a href="#case-201">Case 201 ↓</a><a href="#case-202">Case 202 ↓</a><a href="#case-203">Case 203 ↓</a><a href="#case-204">Case 204 ↓</a><a href="#case-205">Case 205 ↓</a><a href="#case-206">Case 206 ↓</a><a href="#case-207">Case 207 ↓</a><a href="#case-208">Case 208 ↓</a><a href="#case-209">Case 209 ↓</a><a href="#case-210">Case 210 ↓</a><a href="#case-211">Case 211 ↓</a><a href="#case-212">Case 212 ↓</a><a href="#case-213">Case 213 ↓</a><a href="#case-214">Case 214 ↓</a><a href="#orbit">Orbit ↓</a><a href="#observations">Case 195 analysis ↓</a><a href="#qualification">Rate and coverage ↓</a><a href="#method">Method ↓</a></nav>
@@ -265,7 +265,13 @@ a{color:#006753;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{
 <section id="two-cell" aria-labelledby="two-head" style="background:white;border:1px solid #d6e0e5;border-radius:12px;padding:15px 20px;margin:0 0 16px">
 <div class="kicker">Two-cell handover · Conducted RF · 27 December 2026</div>
 <h2 id="two-head" style="font-size:1.26rem;margin:5px 0">Checking the second downlink</h2>
-<p style="margin:.45em 0"><b>Attempt 4 · Burst sent, detection inconclusive.</b> At the minimum transmit gain setting, the radio acknowledged all 30,720 samples of the 4 ms burst. The receiver recorded 2,621,440 consecutive samples at 7.68 MS/s. The expected tone was 8.29 dB above the strongest off-burst comparison, short of the 10 dB threshold, and another frequency was stronger. Setup warnings were retained.</p>
+<p style="margin:.45em 0"><b>Two acknowledged bursts · Detection still open.</b> At gain 10 the expected tone rose 8.78 dB and cleared the comparison threshold. The strongest frequency component was still near the receiver centre.</p>
+<p style="margin:.45em 0">The source sent the same 4 ms probe at 765.5 MHz with a +960 kHz tone. Each acknowledged burst contained 30,720 samples. Each continuous capture contained 2,621,440 samples at 7.68 MS/s.</p>
+<div style="width:100%;max-width:100%;overflow-x:auto;padding:6px 0"><table aria-label="Second downlink detection checks" style="min-width:630px;width:100%;text-align:left;font-size:14px;line-height:1.75"><thead><tr><th>Attempt</th><th>TX gain setting</th><th>Tone, dBFS</th><th>Above control</th><th>Strongest bin</th><th>Detection</th></tr></thead><tbody>
+<tr><td>4</td><td>0 dB</td><td>−108.37</td><td>8.29 dB</td><td>−0.5 kHz</td><td>Inconclusive</td></tr>
+<tr><td>5</td><td>10 dB</td><td>−99.59</td><td>17.54 dB</td><td>+0.5 kHz</td><td>Inconclusive</td></tr>
+</tbody></table></div>
+<p class="fine" style="margin:.45em 0">Detection requires the expected frequency to be strongest, at least 10 dB above the strongest off-burst comparison at that frequency, and a consistent tone in all four milliseconds within the timing window. The levels are relative to digital full scale. Absolute input power was not measured.</p>
 <details><summary>Earlier setup attempts</summary>
 <p style="margin:.45em 0"><b>Three attempts stopped before transmit permission.</b> The first stopped on a storage control operation during receiver setup. The second stopped when a background file service changed state. On the third, a file copy process appeared while the source was being configured. The source also logged a stream flush timeout and did not report readiness. No burst was released in any of the three attempts.</p>
 </details>
